@@ -16,8 +16,7 @@
 .hero-art { background: #f3ede9; border-radius: 8px; }
 .hero-art img { display: block; width: 100%; height: auto; min-height: 0; max-height: 292px; object-fit: contain; }
 .projects.section { padding-top: 34px; padding-bottom: 30px; }
-.lower.section { padding-top: 24px; padding-bottom: 28px; border-top: 1px solid var(--line); }
-.lower p, .section-title p { font-size: 13px; }
+.section-title p { font-size: 13px; }
 #skills { scroll-margin-top: 20px; }
 @media (max-width: 900px) {
   .hero { padding-inline: 30px; }

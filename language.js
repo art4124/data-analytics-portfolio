@@ -5,7 +5,6 @@ es:{
 "View Project Plans":"Ver planes de proyectos",
 "Planned Projects":"Proyectos previstos",
 "The visuals below are mockups, not findings. I’ll share results as the analyses are completed.":"Las visualizaciones son ilustrativas, no resultados. Compartiré los resultados a medida que complete los análisis.",
-"Excel and Google Sheets for survey data cleaning and reporting.":"Excel y Google Sheets para limpiar datos de encuestas y preparar informes.",
 "PROJECT 04":"PROYECTO 04","PROJECT 05":"PROYECTO 05","Google Data Analytics Certificate Case Study":"Estudio de caso del certificado de análisis de datos de Google","Reserve this project for the certificate course case study, including the business question, data preparation, analysis, findings, and recommendations.":"Este espacio está reservado para el estudio de caso del certificado, incluida la pregunta de negocio, la preparación de datos, el análisis, los hallazgos y las recomendaciones.","To be defined by the selected certificate case study":"Por definir según el estudio de caso seleccionado del certificado","Certificate course case-study dataset (to be confirmed)":"Conjunto de datos del estudio de caso del curso (por confirmar)","Completed case study + visuals + written findings":"Estudio de caso completo + visualizaciones + hallazgos escritos","Data Cleaning":"Limpieza de datos","Analysis":"Análisis","Visualization":"Visualización","Student Engagement & Academic Outcomes":"Participación estudiantil y resultados académicos","Explore online learning activity, assessment scores, and course outcomes to identify patterns associated with student completion and withdrawal.":"Explorar la actividad de aprendizaje en línea, las calificaciones y los resultados del curso para identificar patrones asociados con la finalización y el abandono.","How do engagement and assessment patterns relate to course completion or withdrawal?":"¿Cómo se relacionan los patrones de participación y evaluación con la finalización o el abandono del curso?","Open University Learning Analytics Dataset (OULAD)":"Conjunto de datos de analítica de aprendizaje de Open University (OULAD)","Student engagement dashboard + written findings":"Panel de participación estudiantil + hallazgos escritos",
 
 "PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS":"PSICOLOGÍA • COMPORTAMIENTO • ANÁLISIS DE DATOS",
@@ -35,7 +34,6 @@ ko:{
 "View Project Plans":"프로젝트 계획 보기",
 "Planned Projects":"예정된 프로젝트",
 "The visuals below are mockups, not findings. I’ll share results as the analyses are completed.":"아래 시각화는 예시이며 분석 결과가 아닙니다. 분석을 마치는 대로 결과를 공유하겠습니다.",
-"Excel and Google Sheets for survey data cleaning and reporting.":"Excel과 Google Sheets를 사용해 설문 데이터를 정제하고 결과를 정리합니다.",
 "PROJECT 04":"프로젝트 04","PROJECT 05":"프로젝트 05","Google Data Analytics Certificate Case Study":"Google 데이터 분석 자격증 케이스 스터디","Reserve this project for the certificate course case study, including the business question, data preparation, analysis, findings, and recommendations.":"이 프로젝트는 자격증 과정의 케이스 스터디를 위한 공간으로, 비즈니스 질문, 데이터 준비, 분석, 결과 및 제안을 담을 예정입니다.","To be defined by the selected certificate case study":"선택한 자격증 케이스 스터디에 따라 결정 예정","Certificate course case-study dataset (to be confirmed)":"자격증 과정 케이스 스터디 데이터셋(추후 확정)","Completed case study + visuals + written findings":"완성된 케이스 스터디 + 시각화 + 서면 결과","Data Cleaning":"데이터 정제","Analysis":"분석","Visualization":"시각화","Student Engagement & Academic Outcomes":"학생 참여 및 학업 성과","Explore online learning activity, assessment scores, and course outcomes to identify patterns associated with student completion and withdrawal.":"온라인 학습 활동, 평가 점수, 수강 결과를 분석해 과정 수료 및 중도 포기와 관련된 패턴을 살펴봅니다.","How do engagement and assessment patterns relate to course completion or withdrawal?":"학습 참여와 평가 패턴은 과정 수료 또는 중도 포기와 어떻게 관련되는가?","Open University Learning Analytics Dataset (OULAD)":"Open University 학습 분석 데이터셋(OULAD)","Student engagement dashboard + written findings":"학생 참여 대시보드 + 서면 결과",
 
 "PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS":"심리학 • 행동 • 데이터 분석",
@@ -80,7 +78,11 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{accep
 let node;while((node=walker.nextNode()))textNodes.push({node,original:node.nodeValue});
 }
 function applyLanguage(lang){
-const dict=translations[lang]||{};
+const updates={
+es:{"Project plans":"Planes de proyectos","Five project plans across healthcare, workforce, and behavioral analytics. I’ll publish findings as each analysis is completed.":"Cinco proyectos previstos en salud, fuerza laboral y comportamiento. Publicaré los resultados al completar cada análisis.","Additional experience":"Experiencia adicional"},
+ko:{"Project plans":"프로젝트 계획","Five project plans across healthcare, workforce, and behavioral analytics. I’ll publish findings as each analysis is completed.":"헬스케어, 인력, 행동 분석 분야의 프로젝트 다섯 가지를 준비하고 있습니다. 각 분석을 마치면 결과를 공개하겠습니다.","Additional experience":"추가 경력"}
+};
+const dict={...(translations[lang]||{}),...(updates[lang]||{})};
 textNodes.forEach(({node,original})=>{const key=original.trim();const translated=dict[key];node.nodeValue=translated!==undefined?original.replace(key,translated):original;});
 document.documentElement.lang=lang==='ko'?'ko':lang==='es'?'es':'en';
 document.title=lang==='en'?originalTitle:(titleTranslations[lang]&&titleTranslations[lang][originalTitle])||originalTitle;
