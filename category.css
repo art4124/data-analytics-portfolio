@@ -18,3 +18,8 @@
 .project-meta strong{font-size:13px;color:#4b3b53;font-weight:500}
 .subject-card .chips{margin:12px 0 0}
 .page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+.project-categories{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.project-categories a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fbf8fc;color:#51345f;font-size:14px;font-weight:600;text-decoration:none}
+.project-categories a:hover,.project-categories a:focus-visible{background:#eee7f3;text-decoration:underline}
+.project-categories a:focus-visible{outline:2px solid #8750a1;outline-offset:2px}
