@@ -17,3 +17,11 @@
 
 /* Keep expanded experience lists free of internal scrolling and certificate tiles independently sized. */
 #work-experience .experience-list{max-height:none;overflow:visible}.certificate-grid{align-items:start}
+
+/* Native disclosure keeps longer certificate skill lists compact. */
+.certificate-card .more-certificate-skills{margin:-3px 0 14px}
+.more-certificate-skills summary{width:fit-content;max-width:100%;cursor:pointer;color:#654273;font-size:11px;font-weight:600;padding:4px 0;line-height:1.5}
+.more-certificate-skills summary:hover{text-decoration:underline}.more-certificate-skills summary:focus-visible{outline:2px solid #9567aa;outline-offset:3px;border-radius:3px}
+.more-certificate-skills .skills-hide-label,.more-certificate-skills[open] .skills-show-label{display:none}
+.more-certificate-skills[open] .skills-hide-label{display:inline}
+.more-certificate-skills[open] .certificate-skills{margin:9px 0 0}
