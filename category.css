@@ -11,11 +11,11 @@
 .status-badge{border-radius:99px;padding:5px 8px;background:#eee7f3;color:#654273;margin-bottom:12px}
 .status-badge.next{background:#e8f0e5;color:#3b6039}
 .subject-card h2{font:600 23px/1.22 'Playfair Display',serif;color:#41264d;margin:0 0 8px;overflow-wrap:anywhere}
-.subject-card>p{font-size:14px;line-height:1.55;color:#61566a;margin:0 0 12px}
+.subject-card>p{font-size:13.5px;line-height:2.05;color:#61566a;margin:0 0 12px}
 .project-meta{display:grid;gap:7px;padding-top:6px;border-top:1px solid var(--line)}
-.project-meta span,.project-meta strong{display:block;line-height:1.42}
-.project-meta span{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#685970}
-.project-meta strong{font-size:13px;color:#4b3b53;font-weight:500}
+.project-meta span,.project-meta strong{display:block;line-height:1.92}
+.project-meta span{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#685970}
+.project-meta strong{font-size:12.5px;color:#4b3b53;font-weight:500}
 .subject-card .chips{margin:12px 0 0}
 .page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 
