@@ -15,5 +15,5 @@
 #work-experience .experience-list{max-width:900px;max-height:none;overflow:visible;overscroll-behavior:auto;scroll-snap-type:none;scroll-padding:0;padding:0;will-change:auto}
 @media(min-width:681px){.who-intro-combined .who-education{margin-top:0!important;padding:0!important;border:0}}
 
-/* Keep the full experience list visible and certificate tiles independently sized. */
+/* Keep expanded experience lists free of internal scrolling and certificate tiles independently sized. */
 #work-experience .experience-list{max-height:none;overflow:visible}.certificate-grid{align-items:start}

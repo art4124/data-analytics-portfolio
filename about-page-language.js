@@ -719,7 +719,7 @@ setText('.about-heading .kicker',d.whoLabel);setText('#who-heading',d.whoHeading
 document.querySelectorAll('.who-intro-copy p').forEach((el,i)=>{if(d.intro[i])el.textContent=d.intro[i];});
 document.querySelectorAll('.focus-card').forEach((card,i)=>{if(!d.focus[i])return;const strong=card.querySelector('strong');const span=card.querySelector('span');if(strong)strong.textContent=d.focus[i][0];if(span)span.textContent=d.focus[i][1];});
 setText('#education .section-label',d.educationLabel);setText('#education-heading',d.degree);setText('#education .education-school',d.school);setText('#education .education-card p',d.educationText);
-setText('#work-experience .section-label',d.workLabel);setText('#experience-heading',d.workHeading);setText('#work-experience > p:not(.section-label)',d.workIntro);
+setText('#work-experience .section-label',d.workLabel);setText('#experience-heading',d.workHeading);setText('.more-experience summary',({en:'Additional Experience',es:'Experiencia adicional',ko:'추가 경력'})[lang]);setText('#work-experience > p:not(.section-label)',d.workIntro);
 document.querySelectorAll('.experience-card').forEach(card=>{
 const key=card.dataset.expKey;
 if(key){const extra=extraExperience[lang][key];if(extra){setTextIn(card,'.experience-date',extra[0]);setTextIn(card,'h3',extra[1]);setTextIn(card,'p',extra[2]);}return;}
