@@ -8,7 +8,7 @@ A responsive portfolio site for work in healthcare, people/workforce, and behavi
 
 ## What's included
 
-- Responsive multi-page site, with healthcare, workforce, and behavioral categories.
+- Responsive portfolio with single-selection healthcare, workforce, and behavioral filters on the Projects page.
 - Project-planning pages outlining potential questions, datasets, and intended deliverables.
 - About, experience, and contact pages.
 - English, Spanish, and Korean interface translations.
@@ -30,7 +30,7 @@ See [the Projects page](https://art4124.github.io/data-analytics-portfolio/proje
 | Files | Purpose |
 | --- | --- |
 | `index.html`, `projects.html` | Main landing and project overview |
-| `healthcare.html`, `workforce.html`, `behavioral.html` | Analytics category pages |
+| `project-filters.js` | Animated single-selection project filters |\n| `healthcare.html`, `workforce.html`, `behavioral.html` | Redirects for older category links |
 | `about.html`, `contact.html` | Background and contact |
 | `styles.css`, `nav.css`, `footer.css` | Shared styling |
 | `about.css`, `contact.css`, `category.css`, `hero-fix.css` | Page-specific styling |
