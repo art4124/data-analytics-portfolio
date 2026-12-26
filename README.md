@@ -21,7 +21,6 @@ A responsive portfolio site for work in healthcare, people/workforce, and behavi
 | Patient access and appointment no-shows | Planned |
 | Employee attrition and workforce analytics | [Completed: case study, data, code and Tableau dashboard](https://art4124.github.io/data-analytics-portfolio/employee-attrition.html) |
 | Behavioral and mental well-being analysis | Planned |
-| Google Data Analytics certificate case study | Planned / not published as complete |
 | Student engagement and academic outcomes | Planned |
 
 See [the Projects page](https://art4124.github.io/data-analytics-portfolio/projects.html) for each project's intended approach. The repository should not be interpreted as evidence that all analyses, dashboards, or certifications have already been completed.
