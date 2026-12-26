@@ -4,7 +4,7 @@ A responsive portfolio site for work in healthcare, people/workforce, and behavi
 
 **Website:** https://art4124.github.io/data-analytics-portfolio/
 
-> **Project status:** The analytics case studies listed on the website are **planned/in progress**, not completed analyses. Preview charts and figures are design illustrations, not validated study findings. This repository primarily demonstrates portfolio-site design and development today.
+> **Project status:** Project 02, Employee Attrition & Workforce Analytics, is completed. Other listed projects remain planned; their previews are illustrative only.
 
 ## What's included
 
@@ -14,12 +14,12 @@ A responsive portfolio site for work in healthcare, people/workforce, and behavi
 - English, Spanish, and Korean interface translations.
 - HTML/CSS/JavaScript styling and interactions, published through GitHub Pages.
 
-## Planned case-study areas
+## Case-study areas
 
 | Case study | Current status |
 | --- | --- |
 | Patient access and appointment no-shows | Planned |
-| Employee attrition and workforce analytics | Planned |
+| Employee attrition and workforce analytics | [Completed: case study, data, code and Tableau dashboard](https://art4124.github.io/data-analytics-portfolio/employee-attrition.html) |
 | Behavioral and mental well-being analysis | Planned |
 | Google Data Analytics certificate case study | Planned / not published as complete |
 | Student engagement and academic outcomes | Planned |
@@ -57,8 +57,8 @@ I directed the project scope, organization, content priorities, responsive desig
 
 ## Next steps
 
-- Publish a completed, reproducible case study with source dataset, cleaning approach, analysis, visualization, and a short interpretation.
-- Replace preview figures with verified results when a case study is complete.
+- Continue publishing reproducible case studies with source data, methods, visualizations, and findings.
+- Replace the remaining planned-project preview figures when those studies are complete.
 - Add repeatable checks for navigation, translations, and mobile usability.
 
 **Data and privacy:** Future case studies should use appropriately licensed public, synthetic, or de-identified data—not private patient or employee records. Public source visibility does not imply an open-source reuse license.

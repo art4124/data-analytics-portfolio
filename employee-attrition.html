@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Completed workforce analytics case study exploring attrition in fictional employee data.">
+<title>Employee Attrition Case Study | Alanna Thornton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20260917-4">
+<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="category.css?v=2">
+<script src="language.js?v=7" defer></script>
+<script src="contact-language.js?v=3" defer></script>
+<link rel="stylesheet" href="case-study.css?v=1">
+</head>
+<body id="top">
+<div class="page-shell">
+<header class="site-header">
+<div class="wordmark"><strong>Alanna Thornton</strong><span>PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS</span></div>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="nav-dropdown">
+<a class="active" href="projects.html">Projects</a>
+<div class="nav-dropdown-menu" aria-label="Project categories">
+<a href="healthcare.html">Healthcare</a>
+<a href="workforce.html">Workforce</a>
+<a href="behavioral.html">Behavioral</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="about.html">About</a>
+<div class="nav-dropdown-menu" aria-label="About sections">
+<a href="about.html#who-i-am">Who I Am</a>
+<a href="about.html#work-experience">Work Experience</a>
+<a href="about.html#education">Education</a>
+</div>
+</div>
+<a href="index.html#skills">Skills</a>
+<a class="connect" data-contact-nav href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="category-page case-study">
+<nav class="case-breadcrumb" aria-label="Case study navigation"><a href="projects.html">Projects</a><span>/</span><a href="workforce.html">Workforce</a><span>/</span><span>Project 02</span></nav>
+<section class="case-hero">
+<p class="kicker">PROJECT 02 · PEOPLE ANALYTICS</p><span class="status-badge next">Completed</span>
+<h1>Employee Attrition &amp; Workforce Analytics</h1><p class="case-lead">Which workforce characteristics are associated with higher attrition?</p>
+<p>This case study investigates patterns in a fictional employee dataset to help identify where HR leaders could explore retention opportunities. The analysis combines SQL validation and aggregation, Python exploratory analysis, and a Tableau Public dashboard.</p>
+<div class="case-links"><a class="btn primary" href="#dashboard">Explore dashboard ↓</a><a class="btn outline" href="#records">View data and code ↓</a></div>
+</section>
+<section class="case-kpis" aria-label="Key dataset metrics">
+<div><strong>1,470</strong><span>Total employees</span></div><div><strong>237</strong><span>Employees left</span></div><div><strong>16.12%</strong><span>Observed attrition</span></div><div><strong>1,233</strong><span>Employees retained</span></div></section>
+<p class="case-note">Fictional dataset. Attrition is the proportion of employees marked as having left, not an annual turnover rate.</p>
+<section class="case-section" id="dashboard"><p class="kicker">01 · VISUALIZATION</p><h2>Interactive Tableau dashboard</h2>
+<p>Explore employee attrition patterns in the published Tableau Public dashboard.</p>
+<div class="viz-frame"><iframe src="https://public.tableau.com/views/EmployeeAttritionAnalysis_17982716802410/EmployeeAttritionAnalysis?:embed=yes&amp;:showVizHome=no&amp;:toolbar=yes" title="Employee Attrition Analysis interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe></div>
+<p class="case-note">If the dashboard does not load or you are using a small screen, open the full Tableau view.</p>
+<a class="btn outline" href="https://public.tableau.com/app/profile/alanna.thornton/viz/EmployeeAttritionAnalysis_17982716802410/EmployeeAttritionAnalysis" target="_blank" rel="noopener noreferrer">Open in Tableau Public ↗</a></section>
+<section class="case-section"><p class="kicker">02 · ANALYSIS</p><h2>Key findings</h2>
+<div class="finding-grid">
+<article><strong>30.53% vs 10.44%</strong><h3>Overtime</h3><p>Employees who worked overtime had 20.09 percentage points higher observed attrition. This pattern appeared across all three departments.</p></article>
+<article><strong>43.07%</strong><h3>Income and overtime</h3><p>Lower-income employees working overtime had the highest observed attrition among the income and overtime groups (87 of 202 employees).</p></article>
+<article><strong>34.88%</strong><h3>Early tenure</h3><p>Employees with 0–1 completed years had the highest attrition proportion of the tenure groups (75 of 215 employees).</p></article>
+<article><strong>20.63%</strong><h3>Department</h3><p>Sales had the highest departmental attrition proportion (92 of 446), followed by Human Resources and Research &amp; Development.</p></article></div>
+<h3>Additional comparisons</h3><p>Employees in the lower-income half had 21.77% attrition compared with 10.48% in the higher-income half. Job satisfaction rating 1 had 22.84% attrition, while rating 4 had 11.33%.</p>
+</section>
+<section class="case-section"><p class="kicker">03 · METHODOLOGY</p><h2>From raw data to insight</h2>
+<ol class="case-process">
+<li><strong>Prepare</strong><p>Preserved the original IBM fictional HR dataset (1,470 rows and 35 columns), sourced from Kaggle.</p></li>
+<li><strong>Process</strong><p>Used GoogleSQL in BigQuery to validate record counts, IDs, missing values, data types, and numeric ranges; created an analysis-ready copy without changing the raw data.</p></li>
+<li><strong>Analyze</strong><p>Used Google Colab and Python to validate the cleaned data, explore distributions, calculate within-group attrition proportions, and compare combined factors. Split income at the dataset median of 4,919 and tenure into 0–1, 2–5, 6–10, and 11+ completed years.</p></li>
+<li><strong>Share</strong><p>Presented patterns through an interactive Tableau Public dashboard and documented the SQL and Python analysis.</p></li>
+<li><strong>Act</strong><p>Potential follow-up: investigate overtime allocation, early-tenure support, and compensation with real employee data and feedback before recommending changes.</p></li>
+</ol>
+<div class="case-tools"><h3>Tools and libraries</h3><p><strong>Google BigQuery:</strong> SQL, data cleaning, and analysis.</p><p><strong>Google Colab:</strong> Python analysis.</p><p><strong>Tableau Public:</strong> Interactive dashboard and data visualization.</p><h4>Python libraries</h4><div class="case-tags"><span>pandas</span><span>NumPy</span><span>Matplotlib (pyplot)</span><span>Seaborn</span><span>google.cloud.bigquery</span></div></div></section>
+<section class="case-section"><p class="kicker">04 · INTERPRETATION</p><h2>Limitations and next steps</h2>
+<ul><li>The dataset is fictional and may not represent real workplaces.</li><li>Reasons for employee departures and the observation period are not provided.</li><li>Numerical satisfaction ratings lack detailed employee feedback.</li><li>Associations do not establish causation; small groups should be interpreted cautiously.</li></ul>
+<p>Validate these patterns with actual workforce records, exit interviews, and employee surveys before acting on them.</p></section>
+<section class="case-section" id="records"><p class="kicker">05 · REPRODUCIBILITY</p><h2>Data and analysis records</h2><p>Review the source data and the documented analysis. The public code copies replace the original Google Cloud project ID with a placeholder; saved results and analysis are unchanged.</p>
+<div class="artifact-grid">
+<article><h3>Raw dataset</h3><p>Original fictional employee dataset · CSV</p><a href="https://github.com/art4124/data-analytics-portfolio/blob/main/case-studies/employee-attrition/WA_Fn-UseC_-HR-Employee-Attrition.csv" target="_blank" rel="noopener noreferrer">View data ↗</a><a href="case-studies/employee-attrition/WA_Fn-UseC_-HR-Employee-Attrition.csv" download>Download CSV ↓</a></article>
+<article><h3>SQL execution log</h3><p>BigQuery queries, validation checks, and recorded findings · SQL</p><a href="attrition-sql.html">Read SQL log →</a><a href="case-studies/employee-attrition/Project_02_SQL_Execution_Log.sql" download>Download SQL ↓</a></article>
+<article><h3>Python analysis notebook</h3><p>Colab code, saved outputs, charts, findings, and limitations · IPYNB</p><a href="attrition-notebook.html">Read notebook →</a><a href="case-studies/employee-attrition/DA_Project_2_Employee_Attrition_Analysis.ipynb" download>Download notebook ↓</a></article>
+</div>
+<p class="case-note">Dataset credit: IBM data scientists, <a href="https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset" target="_blank" rel="noopener noreferrer">IBM HR Analytics Employee Attrition &amp; Performance on Kaggle</a>. Database: <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database License</a>; contents: <a href="https://opendatacommons.org/licenses/dbcl/1-0/" target="_blank" rel="noopener noreferrer">Database Contents License</a>. No real employee records are included.</p></section>
+<div class="page-actions"><a class="btn outline" href="workforce.html">← Workforce projects</a><a class="btn primary" href="contact.html">Let's Connect</a></div>
+</main>
+<footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
+</div>
+</body>
+</html>
