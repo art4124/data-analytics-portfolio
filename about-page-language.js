@@ -5,7 +5,7 @@ const content={
     "whoLabel": "WHO I AM",
     "whoHeading": "People-centered Analysis.",
     "intro": [
-      "I’m drawn to the questions that arise at the intersection of human behavior and data: how people experience systems, where barriers arise, and what evidence can tell us about improving those experiences. I approach analysis with curiosity, rigor, and a commitment to protecting privacy and communicating the limitations of data clearly. My goal is to turn meaningful insights into better decisions for people and organizations."
+      "I’m interested in using data to understand how people navigate systems, identify the barriers they encounter, and explore ways to improve their experiences. I approach analysis with curiosity, rigor, and a commitment to protecting privacy and communicating the limitations of data clearly. My goal is to turn meaningful insights into better decisions for people and organizations."
     ],
     "focus": [
       [
@@ -90,7 +90,7 @@ const content={
     "whoLabel": "QUIÉN SOY",
     "whoHeading": "Análisis centrado en las personas.",
     "intro": [
-      "Me interesan las preguntas que surgen en la intersección del comportamiento humano y los datos: cómo experimentan las personas los sistemas, dónde aparecen barreras y qué nos dice la evidencia sobre cómo mejorar esas experiencias. Abordo el análisis con curiosidad, rigor y un compromiso con la privacidad y la comunicación clara de las limitaciones de los datos. Mi objetivo es convertir hallazgos significativos en mejores decisiones para las personas y las organizaciones."
+      "Me interesa utilizar los datos para entender cómo las personas interactúan con los sistemas, identificar las barreras que encuentran y explorar formas de mejorar sus experiencias. Abordo el análisis con curiosidad, rigor y un compromiso con la privacidad y la comunicación clara de las limitaciones de los datos. Mi objetivo es convertir hallazgos significativos en mejores decisiones para las personas y las organizaciones."
     ],
     "focus": [
       [
@@ -175,7 +175,7 @@ const content={
     "whoLabel": "소개",
     "whoHeading": "사람 중심의 분석.",
     "intro": [
-      "인간 행동과 데이터가 만나는 지점에서 생기는 질문에 관심이 있습니다. 사람들이 시스템을 어떻게 경험하는지, 어떤 장벽이 존재하는지, 그리고 그 경험을 개선하는 데 근거가 어떤 도움을 줄 수 있는지 탐구합니다. 호기심과 엄밀함을 바탕으로 개인정보를 보호하고 데이터의 한계를 명확히 전달하는 분석을 지향합니다. 의미 있는 인사이트를 사람과 조직을 위한 더 나은 의사결정으로 연결하는 것이 제 목표입니다."
+      "데이터를 활용해 사람들이 시스템을 어떻게 이용하는지 이해하고, 그 과정에서 마주하는 장벽을 파악하며, 더 나은 경험을 위한 방법을 탐구하는 데 관심이 있습니다. 호기심과 엄밀함을 바탕으로 개인정보를 보호하고 데이터의 한계를 명확히 전달하는 분석을 지향합니다. 의미 있는 인사이트를 사람과 조직을 위한 더 나은 의사결정으로 연결하는 것이 제 목표입니다."
     ],
     "focus": [
       [
