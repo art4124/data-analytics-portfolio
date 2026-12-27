@@ -1,0 +1,5 @@
+Medical Appointment No Shows — Joni Hoppen and Aquarela Analytics
+Source: https://www.kaggle.com/datasets/joniarroba/noshowappointments
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Original CSV supplied by the analyst, unchanged. Cleaned derivative: standardized field names and types, invalid values flagged or nulled, lead time added, sorted by patient ID, appointment date, booking timestamp, and appointment ID. Shared under CC BY-NC-SA 4.0 for noncommercial educational use.
+Both CSVs are losslessly gzip-compressed and split into five byte parts for website loading. Join parts 00–04 in order and decompress to recover the exact original supplied bytes.

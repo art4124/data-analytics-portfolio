@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Completed healthcare analytics case study: medical appointment no-shows.">
+<title>Patient Access Case Study | Alanna Thornton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261226-2">
+<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="category.css?v=2">
+<script src="language.js?v=10" defer></script>
+<script src="contact-language.js?v=3" defer></script>
+<link rel="stylesheet" href="case-study.css?v=2">
+<script src="patient-access-data.js" defer></script>
+</head>
+<body id="top">
+<div class="page-shell">
+<header class="site-header">
+<div class="wordmark"><strong>Alanna Thornton</strong><span>PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS</span></div>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="nav-dropdown">
+<a class="active" href="projects.html">Projects</a>
+<div class="nav-dropdown-menu" aria-label="Project categories">
+<a href="projects.html?category=healthcare">Healthcare</a>
+<a href="projects.html?category=workforce">Workforce</a>
+<a href="projects.html?category=behavioral">Behavioral</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="about.html">About</a>
+<div class="nav-dropdown-menu" aria-label="About sections">
+<a href="about.html#who-i-am">Who I Am</a>
+<a href="about.html#work-experience">Work Experience</a>
+<a href="about.html#education">Education</a>
+</div>
+</div>
+<a href="index.html#skills">Skills</a>
+<a class="connect" data-contact-nav href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="category-page case-study">
+<nav class="case-breadcrumb" aria-label="Case study navigation"><a href="projects.html">Projects</a><span>/</span><a href="projects.html?category=healthcare">Healthcare</a><span>/</span><span>Project 01</span></nav>
+<section class="case-hero">
+<p class="kicker">PROJECT 01 · HEALTHCARE ANALYTICS</p><span class="status-badge next">Completed</span>
+<h1>Patient Access &amp; Healthcare Operations</h1><p class="case-lead">Which scheduling and patient characteristics are associated with missed appointments?</p>
+<p>This case study explores public medical appointment records to identify patterns in missed appointments and opportunities to improve patient access. The analysis combines BigQuery SQL, Python exploratory and multivariable analysis, and an interactive Tableau Public dashboard.</p>
+<div class="case-links"><a class="btn primary" href="#dashboard">Explore dashboard ↓</a><a class="btn outline" href="#records">View data and code ↓</a></div>
+</section>
+<section class="case-kpis" aria-label="Key dataset metrics"><div><strong>110,527</strong><span>Total appointments</span></div><div><strong>22,319</strong><span>Missed appointments</span></div><div><strong>20.19%</strong><span>Observed no-show rate</span></div><div><strong>62,299</strong><span>Unique patients</span></div></section>
+<p class="case-note">Public historical dataset, not records from my employer. Rates are appointment-level proportions, not patient-level rates; 88,208 appointments were attended.</p>
+<section class="case-section" id="dashboard"><p class="kicker">01 · VISUALIZATION</p><h2>Interactive Tableau dashboard</h2>
+<p>Explore medical appointment attendance patterns in the published Tableau Public dashboard.</p>
+<div class="viz-frame"><iframe src="https://public.tableau.com/views/MedicalAppointmentNo-ShowAnalysis_17983926238030/MedicalAppointmentNo-ShowAnalysis?:embed=yes&amp;:showVizHome=no&amp;:toolbar=yes" title="Medical Appointment No-Show Analysis interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe></div>
+<p class="case-note">If the dashboard does not load or you are using a small screen, open the full Tableau view.</p>
+<a class="btn outline" href="https://public.tableau.com/app/profile/alanna.thornton/viz/MedicalAppointmentNo-ShowAnalysis_17983926238030/MedicalAppointmentNo-ShowAnalysis" target="_blank" rel="noopener noreferrer">Open in Tableau Public ↗</a></section>
+<section class="case-section"><p class="kicker">02 · ANALYSIS</p><h2>Key findings</h2>
+<div class="finding-grid">
+<article><strong>4.65% vs 33.00%</strong><h3>Scheduling lead time</h3><p>Appointments booked the same day had a 4.65% no-show rate, compared with 33.00% for lead times of more than 30 days (3,425 of 10,378).</p></article>
+<article><strong>26.87% vs 18.85%</strong><h3>Prior attendance</h3><p>Appointments with recorded previous no-shows had higher current no-show rates than appointments with prior attendance and no previous no-shows. No recorded history was a separate category (19.38%).</p></article>
+<article><strong>30.20% vs 37.53%</strong><h3>SMS reminders</h3><p>Among appointments booked more than 30 days ahead, no-show proportions were lower with SMS than without. Overall SMS comparisons reverse direction because lead-time groups differ; same-day appointments had no recorded SMS.</p></article>
+<article><strong>0.81 adjusted odds ratio</strong><h3>Multivariable analysis</h3><p>In a binomial model of 71,959 appointments with positive valid lead time and known age, SMS was associated with lower no-show odds (95% CI 0.78–0.84) after adjustment for lead time, prior attendance, age, gender and Bolsa Família status. Standard errors were clustered by patient.</p></article></div>
+<h3>Additional comparisons</h3><p>No-show rates differed by age, appointment weekday, and appointment location. Among patients' appointments with extensive recorded history, current no-show proportions ranged from 7.73% (consistent prior attendance) to 89.36% (all previous appointments missed; only 47 current appointments). These subgroup estimates are exploratory and should be interpreted with their denominators.</p>
+</section>
+<section class="case-section"><p class="kicker">03 · METHODOLOGY</p><h2>From raw data to insight</h2><ol class="case-process">
+<li><strong>Prepare</strong><p>Preserved the supplied original Medical Appointment No Shows dataset (110,527 rows and 14 columns) from Kaggle. Confirmed unique appointment identifiers and reconciled attendance counts.</p></li>
+<li><strong>Process</strong><p>Used GoogleSQL in BigQuery to inspect schema, missing values, duplicates, identifiers, category values, and date order. Retained all appointments; set one invalid negative age and 199 ambiguous disability values to null, flagged five bookings after the appointment date, and set their lead time to null. Standardized column names, preserved patient identifiers as text, and added valid calendar-day lead time and date-order flags. The resulting 16-column export is sorted by patient ID, appointment date, booking timestamp, and appointment ID to keep each patient's records together in reproducible chronological order. The raw file remains unchanged.</p></li>
+<li><strong>Analyze</strong><p>Used SQL aggregation, CTEs, window functions and UNPIVOT, then Google Colab to cross-check counts, compare lead-time and reminder groups, and derive attendance history from strictly earlier appointment dates (excluding all same-day records). Fit a binomial generalized linear model with patient-clustered standard errors using statsmodels; excluded same-day and invalid lead times and missing ages from the model.</p></li>
+<li><strong>Share</strong><p>Built an interactive Tableau Public dashboard from the sorted cleaned dataset and preserved SQL queries, Python code, saved tables and charts.</p></li>
+<li><strong>Act</strong><p>Potential follow-up: test scheduling and reminder improvements, offer supportive outreach tailored to attendance patterns, and assess access barriers with patient feedback before adopting workflow changes.</p></li>
+</ol><div class="case-tools"><h3>Tools and libraries</h3><p><strong>Google BigQuery:</strong> SQL, data cleaning, validation, and analysis.</p><p><strong>Google Colab:</strong> Python exploratory analysis and statistical modeling.</p><p><strong>Tableau Public:</strong> Interactive dashboard and data visualization.</p><h4>Python libraries</h4><div class="case-tags"><span>pandas</span><span>NumPy</span><span>Matplotlib (pyplot)</span><span>Seaborn</span><span>google.cloud.bigquery</span><span>statsmodels</span></div></div></section>
+<section class="case-section"><p class="kicker">04 · INTERPRETATION</p><h2>Limitations and next steps</h2><ul>
+<li>The public dataset covers a limited historical period and cannot establish contemporary or local clinic performance.</li><li>Appointment location is not patient residence; the data do not identify a clinic or reveal the reasons for missed visits.</li><li>SMS timing, frequency, delivery, and receipt are not established; the source variable describes messages sent. Patients are not randomly assigned to reminder groups.</li><li>Earlier recorded attendance is limited to the dataset window. Small subgroups and repeated appointments require caution; the regression is exploratory and not a validated prediction model.</li><li>Associations and adjusted odds ratios do not establish causation or justify withholding care based on patient characteristics.</li></ul><p>Validate patterns with current appointment data, patient and staff feedback, and prospective evaluation before implementing scheduling or outreach changes.</p></section>
+<section class="case-section" id="records"><p class="kicker">05 · REPRODUCIBILITY</p><h2>Data and analysis records</h2><p>Review the original source, sorted analysis-ready dataset, and documented code. Public code copies replace the original Google Cloud project ID with a placeholder; saved analytical outputs remain intact.</p>
+<div class="artifact-grid">
+<article><h3>Raw dataset</h3><p>Original public appointment records · CSV</p><a href="patient-access-dataset.html?data=raw">View data →</a><a href="patient-access-dataset.html?data=raw#download" data-download-appointments="raw">Download CSV ↓</a></article>
+<article><h3>Cleaned dataset</h3><p>Validated, standardized, chronologically sorted appointment data · CSV</p><a href="patient-access-dataset.html?data=cleaned">View data →</a><a href="patient-access-dataset.html?data=cleaned#download" data-download-appointments="cleaned">Download CSV ↓</a></article>
+<article><h3>SQL execution log</h3><p>BigQuery queries, validation checks, and recorded findings · SQL</p><a href="patient-access-sql.html">Read SQL log →</a><a href="case-studies/patient-access/Project_01_SQL_Execution_Log.sql" download>Download SQL ↓</a></article>
+<article><h3>Python analysis notebook</h3><p>Colab code, saved outputs, chart, and adjusted model · IPYNB</p><a href="patient-access-notebook.html">Read notebook →</a><a href="case-studies/patient-access/DA_Project_1_Medical_Appointment_No_Show_Analysis.ipynb" download>Download notebook ↓</a></article></div>
+<p class="case-note">Dataset credit: Joni Hoppen and Aquarela Analytics, <a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer">Medical Appointment No Shows (Kaggle)</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. The cleaned derivative is shared under the same license for noncommercial educational use. The original supplied CSV is unchanged.</p></section>
+<div class="page-actions"><a class="btn outline" href="projects.html?category=healthcare">← Healthcare projects</a><a class="btn primary" href="contact.html">Let's Connect</a><a class="btn outline back-to-top" href="#top">↑ Back to Top</a></div>
+</main>
+<footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
+</div>
+</body>
+</html>

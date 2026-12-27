@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="SQL execution log for the medical appointment case study.">
+<title>SQL execution log | Alanna Thornton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261226-2">
+<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="category.css?v=2">
+<script src="language.js?v=10" defer></script>
+<script src="contact-language.js?v=3" defer></script>
+<link rel="stylesheet" href="case-study.css?v=2">
+</head>
+<body id="top">
+<div class="page-shell">
+<header class="site-header">
+<div class="wordmark"><strong>Alanna Thornton</strong><span>PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS</span></div>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="nav-dropdown">
+<a class="active" href="projects.html">Projects</a>
+<div class="nav-dropdown-menu" aria-label="Project categories">
+<a href="projects.html?category=healthcare">Healthcare</a>
+<a href="projects.html?category=workforce">Workforce</a>
+<a href="projects.html?category=behavioral">Behavioral</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="about.html">About</a>
+<div class="nav-dropdown-menu" aria-label="About sections">
+<a href="about.html#who-i-am">Who I Am</a>
+<a href="about.html#work-experience">Work Experience</a>
+<a href="about.html#education">Education</a>
+</div>
+</div>
+<a href="index.html#skills">Skills</a>
+<a class="connect" data-contact-nav href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="category-page case-study">
+<nav class="case-breadcrumb"><a href="patient-access.html">← Patient Access Case Study</a></nav><section class="case-hero"><p class="kicker">PROJECT 01 · ANALYSIS RECORD</p><h1>SQL execution log</h1><p>GoogleSQL (BigQuery) · Recorded validation and analysis. Project ID replaced with a placeholder.</p><a class="btn outline" href="case-studies/patient-access/Project_01_SQL_Execution_Log.sql" download>Download original format ↓</a></section><section class="case-section notebook-record"><pre class="record-code"><code><span class="code-line"><span class="syn-comment">-- Project 01: Patient Access &amp; Healthcare Operations</span></span>
+<span class="code-line"><span class="syn-comment">-- SQL execution log | BigQuery (GoogleSQL)</span></span>
+<span class="code-line"><span class="syn-comment">-- Analyst: Alanna Thornton</span></span>
+<span class="code-line"><span class="syn-comment">-- Dialect: GoogleSQL (BigQuery)</span></span>
+<span class="code-line"><span class="syn-comment">-- Source: Kaggle, Medical Appointment No Shows (KaggleV2-May-2016.csv)</span></span>
+<span class="code-line"><span class="syn-comment">-- Raw table: YOUR_PROJECT_ID.P1MANS.MANS</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 01. Preview records</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">10</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 02. Count records</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 110,527 rows.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 03. Check unique appointment IDs</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 110,527 unique appointments.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">AppointmentID</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_appointments</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 04. Count unique patients</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 62,299 unique patients.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">PatientId</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_patients</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 05. Inspect attendance status</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: FALSE = 88,208; TRUE = 22,319.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  `<span class="syn-keyword">No</span>-<span class="syn-keyword">show</span>`,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">appointment_count</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> `<span class="syn-keyword">No</span>-<span class="syn-keyword">show</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 06. Inspect schema (BigQuery Schema tab)</span></span>
+<span class="code-line"><span class="syn-comment">-- PatientId: FLOAT64; AppointmentID and Age: INT64.</span></span>
+<span class="code-line"><span class="syn-comment">-- ScheduledDay and AppointmentDay: TIMESTAMP.</span></span>
+<span class="code-line"><span class="syn-comment">-- Gender and Neighbourhood: STRING.</span></span>
+<span class="code-line"><span class="syn-comment">-- Scholarship, Hipertension, Diabetes, Alcoholism, Handcap and SMS_received: INT64.</span></span>
+<span class="code-line"><span class="syn-comment">-- No-show: BOOL. All fields are nullable.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 07. Check missing values across all columns</span></span>
+<span class="code-line"><span class="syn-comment">-- Experiment: dynamic SQL replaces individual COUNTIF statements.</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 0 missing values in all 14 columns.</span></span>
+<span class="code-line"><span class="syn-keyword">EXECUTE</span> <span class="syn-keyword">IMMEDIATE</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> <span class="syn-identifier">CONCAT</span>(</span>
+<span class="code-line">    <span class="syn-string">&#x27;SELECT &#x27;</span>,</span>
+<span class="code-line">    <span class="syn-identifier">STRING_AGG</span>(</span>
+<span class="code-line">      <span class="syn-identifier">FORMAT</span>(<span class="syn-string">&#x27;COUNTIF(`%s` IS NULL) AS `%s`&#x27;</span>, <span class="syn-keyword">column_name</span>, <span class="syn-keyword">column_name</span>),</span>
+<span class="code-line">      <span class="syn-string">&#x27;, &#x27;</span> <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">ordinal_position</span></span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="syn-string">&#x27; FROM `YOUR_PROJECT_ID.P1MANS.MANS`&#x27;</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">INFORMATION_SCHEMA</span>.<span class="syn-identifier">COLUMNS</span>`</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> <span class="syn-keyword">table_name</span> = <span class="syn-string">&#x27;MANS&#x27;</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 08. Check age range</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: minimum = -1; maximum = 115.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">MIN</span>(<span class="syn-identifier">Age</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">min_age</span>,</span>
+<span class="code-line">  <span class="syn-keyword">MAX</span>(<span class="syn-identifier">Age</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">max_age</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 09. Count negative ages</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 1 record.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Age</span> &lt; <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">invalid_ages</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 10. Inspect the appointment with a negative age</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: one record with age -1.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> <span class="syn-identifier">Age</span> &lt; <span class="syn-number">0</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 11. Investigate the affected patient&#x27;s appointment history</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: one appointment (age -1); no valid age available for this patient.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-identifier">PatientId</span>, <span class="syn-identifier">AppointmentID</span>, <span class="syn-identifier">Age</span>, <span class="syn-identifier">AppointmentDay</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> <span class="syn-identifier">PatientId</span> <span class="syn-keyword">IN</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> <span class="syn-identifier">PatientId</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> <span class="syn-identifier">Age</span> &lt; <span class="syn-number">0</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Set negative Age to NULL.</span></span>
+<span class="code-line"><span class="syn-comment">-- Valid age unavailable; retain the appointment.</span></span>
+<span class="code-line"><span class="syn-comment">-- Rename Hipertension to Hypertension; Scholarship to BolsaFamilia;</span></span>
+<span class="code-line"><span class="syn-comment">-- Handcap to Handicap; No-show to NoShow; SMS_received to SMSReceived;</span></span>
+<span class="code-line"><span class="syn-comment">-- Neighbourhood to Neighborhood. Raw table unchanged.</span></span>
+<span class="code-line"><span class="syn-comment">-- ScheduledDay to ScheduledOn (TIMESTAMP).</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 12. Preview booking and appointment dates</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-function">DATE</span>(<span class="syn-identifier">ScheduledDay</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">scheduled_date</span>,</span>
+<span class="code-line">  <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">appointment_date</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">10</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 13. Check appointment date order</span></span>
+<span class="code-line"><span class="syn-comment">-- Flag bookings after the appointment date; same-day bookings are valid.</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 5 records.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-identifier">COUNTIF</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">ScheduledDay</span>) &gt; <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">invalid_appt_dates</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 14. Inspect inconsistent appointment dates</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-identifier">ScheduledDay</span>, <span class="syn-identifier">AppointmentID</span>, `<span class="syn-keyword">No</span>-<span class="syn-keyword">show</span>`, <span class="syn-identifier">AppointmentDay</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> <span class="syn-function">DATE</span>(<span class="syn-identifier">ScheduledDay</span>) &gt; <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>);</span>
+<span class="code-line"><span class="syn-comment">-- Result: all 5 records are no-shows; 4 bookings are 1 day late and 1 is 6 days late.</span></span>
+<span class="code-line"><span class="syn-comment">-- Retain all 5 appointments and original timestamps.</span></span>
+<span class="code-line"><span class="syn-comment">-- Flag invalid dates; set lead time to NULL.</span></span>
+<span class="code-line"><span class="syn-comment">-- Possible retrospective data entry; unverified.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 15. Validate Scholarship values</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 0 and 1.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">Scholarship</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_scholarship</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 16. Validate remaining categorical values with dynamic SQL</span></span>
+<span class="code-line"><span class="syn-comment">-- Gender: F, M. Hipertension, Diabetes, Alcoholism and SMS_received: 0, 1.</span></span>
+<span class="code-line"><span class="syn-comment">-- Handcap: 0, 1, 2, 3, 4; severity unknown.</span></span>
+<span class="code-line"><span class="syn-keyword">EXECUTE</span> <span class="syn-keyword">IMMEDIATE</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> <span class="syn-identifier">CONCAT</span>(</span>
+<span class="code-line">    <span class="syn-string">&#x27;SELECT &#x27;</span>,</span>
+<span class="code-line">    <span class="syn-identifier">STRING_AGG</span>(</span>
+<span class="code-line">      <span class="syn-identifier">FORMAT</span>(<span class="syn-string">&#x27;ARRAY_AGG(DISTINCT `%s`) AS `%s`&#x27;</span>, <span class="syn-keyword">column_name</span>, <span class="syn-keyword">column_name</span>),</span>
+<span class="code-line">      <span class="syn-string">&#x27;, &#x27;</span> <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">ordinal_position</span></span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="syn-string">&#x27; FROM `YOUR_PROJECT_ID.P1MANS.MANS`&#x27;</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">INFORMATION_SCHEMA</span>.<span class="syn-identifier">COLUMNS</span>`</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> <span class="syn-keyword">table_name</span> = <span class="syn-string">&#x27;MANS&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">AND</span> <span class="syn-keyword">column_name</span> <span class="syn-keyword">IN</span> (<span class="syn-string">&#x27;Hipertension&#x27;</span>, <span class="syn-string">&#x27;Diabetes&#x27;</span>, <span class="syn-string">&#x27;Alcoholism&#x27;</span>, <span class="syn-string">&#x27;Handcap&#x27;</span>, <span class="syn-string">&#x27;SMS_received&#x27;</span>, <span class="syn-string">&#x27;Gender&#x27;</span>)</span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 17. Examine handicap categories</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 0 = 108,286; 1 = 2,042; 2 = 183; 3 = 13; 4 = 3.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">Handcap</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">handicap_appointments</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">Handcap</span></span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">Handcap</span> <span class="syn-keyword">ASC</span>;</span>
+<span class="code-line"><span class="syn-comment">-- Retain 0 and 1; set values 2–4 to NULL (199 records).</span></span>
+<span class="code-line"><span class="syn-comment">-- Data dictionary defines Handcap as Boolean.</span></span>
+<span class="code-line"><span class="syn-comment">-- Community comment flagged the discrepancy; not authoritative.</span></span>
+<span class="code-line"><span class="syn-comment">-- Correct values unknown; no imputation.</span></span>
+<span class="code-line"><span class="syn-comment">-- Retain all appointments and raw values.</span></span>
+<span class="code-line"><span class="syn-comment">-- Dictionary: Neighbourhood = appointment location; SMS_received = message sent.</span></span>
+<span class="code-line"><span class="syn-comment">-- Reminder frequency, timing and condition severity unknown.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 18. Check fractional patient IDs</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 0 fractional IDs.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">PatientId</span> != <span class="syn-identifier">TRUNC</span>(<span class="syn-identifier">PatientId</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">fractional_ids</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 19. Check patient ID range</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: minimum = 39217.84439; maximum = 9.99981631772427E14.</span></span>
+<span class="code-line"><span class="syn-comment">-- Minimum conflicts with Query 18.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">MIN</span>(<span class="syn-identifier">PatientId</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">min_pt_ID</span>,</span>
+<span class="code-line">  <span class="syn-keyword">MAX</span>(<span class="syn-identifier">PatientId</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">max_pt_ID</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 20. Inspect the smallest patient IDs</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 5 of 10 displayed IDs are fractional.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">PatientId</span>,</span>
+<span class="code-line">  <span class="syn-identifier">TRUNC</span>(<span class="syn-identifier">PatientId</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">truncated_id</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientId</span> <span class="syn-keyword">ASC</span></span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">10</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 21. Recheck fractional patient IDs</span></span>
+<span class="code-line"><span class="syn-comment">-- Corrected result: 5 fractional IDs (see Query 18).</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">PatientId</span> != <span class="syn-identifier">TRUNC</span>(<span class="syn-identifier">PatientId</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">fractional_ids</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 22. Validate patient ID conversion to STRING</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 62,299 unique IDs; distinct count unchanged.</span></span>
+<span class="code-line"><span class="syn-comment">-- Retain all IDs, including 5 fractional IDs.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-keyword">CAST</span>(<span class="syn-identifier">PatientId</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">STRING</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_ids</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 23. Check appointment time availability</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 00:00:00 only; actual times unavailable.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">DISTINCT</span> <span class="syn-keyword">TIME</span>(<span class="syn-identifier">AppointmentDay</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">appointment_time</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 24. Check appointment date coverage</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 2016-04-29 to 2016-06-08 (41 calendar days inclusive).</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">MIN</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">min_appt</span>,</span>
+<span class="code-line">  <span class="syn-keyword">MAX</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">max_appt</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 25. Create cleaned table</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>` <span class="syn-keyword">AS</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">CAST</span>(<span class="syn-identifier">PatientId</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">STRING</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Gender</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ScheduledDay</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">ScheduledOn</span>,</span>
+<span class="code-line">  <span class="syn-identifier">AppointmentDay</span>,</span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Age</span> &lt; <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-keyword">NULL</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-identifier">Age</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">Age</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Neighbourhood</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">Neighborhood</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Scholarship</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">BolsaFamilia</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Hipertension</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">Hypertension</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Diabetes</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Alcoholism</span>,</span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Handcap</span> &gt; <span class="syn-number">1</span> <span class="syn-keyword">THEN</span> <span class="syn-keyword">NULL</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-identifier">Handcap</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">Handicap</span>,</span>
+<span class="code-line">  <span class="syn-identifier">SMS_received</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">SMSReceived</span>,</span>
+<span class="code-line">  `<span class="syn-keyword">No</span>-<span class="syn-keyword">show</span>` <span class="syn-keyword">AS</span> <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>) &lt; <span class="syn-function">DATE</span>(<span class="syn-identifier">ScheduledDay</span>) <span class="syn-keyword">THEN</span> <span class="syn-keyword">NULL</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-identifier">DATE_DIFF</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>), <span class="syn-function">DATE</span>(<span class="syn-identifier">ScheduledDay</span>), <span class="syn-keyword">DAY</span>)</span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">LeadTimeDays</span>,</span>
+<span class="code-line">  <span class="syn-function">DATE</span>(<span class="syn-identifier">ScheduledDay</span>) &gt; <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">InvalidAppointmentDate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 26. Validate cleaned-table record and identifier counts</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 110,527 appointments; 110,527 unique appointment IDs; 62,299 unique patient IDs.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">AppointmentID</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_appts</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">PatientID</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_IDs</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 27. Validate cleaned missing values</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: Age = 1; Handicap = 199; LeadTimeDays = 5.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Age</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">null_ages</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Handicap</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">null_handicap</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">LeadTimeDays</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">null_time_days</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 28. Validate cleaned values and date flag</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 1 null age, 199 null handicap values, 5 null lead times, 5 flagged dates;</span></span>
+<span class="code-line"><span class="syn-comment">-- 0 negative lead times, 0 handicap values above 1, and 0 negative ages.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Age</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">null_ages</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Handicap</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">null_handicap</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">LeadTimeDays</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">null_time_days</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">InvalidAppointmentDate</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">invalid_appt_date</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">LeadTimeDays</span> &lt; <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">invalid_lead_days</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Handicap</span> &gt; <span class="syn-number">1</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">invalid_handicap</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">Age</span> &lt; <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">invalid_ages</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 29. Reconcile cleaned attendance counts</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: FALSE = 88,208; TRUE = 22,319.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">appointment_count</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">NoShow</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 30. Calculate overall no-show rate</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 110,527 appointments; 22,319 missed; 20.19% no-show rate.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rates</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 31. Examine appointment lead time</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: minimum = 0 days; maximum = 179 days; mean = 10.18425290892306 days.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">MIN</span>(<span class="syn-identifier">LeadTimeDays</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">min_lead</span>,</span>
+<span class="code-line">  <span class="syn-keyword">MAX</span>(<span class="syn-identifier">LeadTimeDays</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">max_lead</span>,</span>
+<span class="code-line">  <span class="syn-keyword">AVG</span>(<span class="syn-identifier">LeadTimeDays</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">avg_lead</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 32. Calculate median lead time</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: 4 days.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> <span class="syn-keyword">DISTINCT</span></span>
+<span class="code-line">  <span class="syn-identifier">PERCENTILE_CONT</span>(<span class="syn-identifier">LeadTimeDays</span>, <span class="syn-number">0</span>.<span class="syn-number">5</span>) <span class="syn-identifier">OVER</span> () <span class="syn-keyword">AS</span> <span class="syn-identifier">lead_median</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 33. Calculate no-show rates by lead-time group</span></span>
+<span class="code-line"><span class="syn-comment">-- Group: appointments / missed / no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- Same Day: 38,563 / 1,792 / 4.65%; Short: 32,185 / 7,772 / 24.15%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Moderate: 12,025 / 3,664 / 30.47%; Extended: 17,371 / 5,661 / 32.59%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Long: 10,378 / 3,425 / 33.00%; Unknown: 5 / 5 / 100.00%.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Unknown&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Same Day&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> &lt;= <span class="syn-number">7</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Short&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> &lt;= <span class="syn-number">14</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Moderate&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> &lt;= <span class="syn-number">30</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Extended&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-string">&#x27;Long&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">LeadTimeGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">LeadTimeGroup</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 34. Calculate no-show rates by SMS reminder status</span></span>
+<span class="code-line"><span class="syn-comment">-- No SMS: 75,045 appointments; 12,535 missed (16.70%).</span></span>
+<span class="code-line"><span class="syn-comment">-- SMS received: 35,482 appointments; 9,784 missed (27.57%).</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">SMSReceived</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">SMSReceived</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 35. Calculate no-show rates by Bolsa Familia enrollment</span></span>
+<span class="code-line"><span class="syn-comment">-- Not enrolled: 99,666 appointments; 19,741 missed (19.81%).</span></span>
+<span class="code-line"><span class="syn-comment">-- Enrolled: 10,861 appointments; 2,578 missed (23.74%).</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">BolsaFamilia</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">BolsaFamilia</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 36. Compare no-show rates by Bolsa Familia and SMS status</span></span>
+<span class="code-line"><span class="syn-comment">-- Enrollment / SMS: appointments / missed / no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- 0 / 0: 67,689 / 11,141 / 16.46%; 0 / 1: 31,977 / 8,600 / 26.89%.</span></span>
+<span class="code-line"><span class="syn-comment">-- 1 / 0: 7,356 / 1,394 / 18.95%; 1 / 1: 3,505 / 1,184 / 33.78%.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">BolsaFamilia</span>,</span>
+<span class="code-line">  <span class="syn-identifier">SMSReceived</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">BolsaFamilia</span>, <span class="syn-identifier">SMSReceived</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 37. Compare no-show rates by lead-time group and SMS status</span></span>
+<span class="code-line"><span class="syn-comment">-- Group: no SMS appointments / missed / rate; SMS appointments / missed / rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- Same Day: 38,563 / 1,792 / 4.65%; no SMS recipients.</span></span>
+<span class="code-line"><span class="syn-comment">-- Short: 20,637 / 5,028 / 24.36%; 11,548 / 2,744 / 23.76%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Moderate: 5,021 / 1,695 / 33.76%; 7,004 / 1,969 / 28.11%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Extended: 6,851 / 2,526 / 36.87%; 10,520 / 3,135 / 29.80%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Long: 3,968 / 1,489 / 37.53%; 6,410 / 1,936 / 30.20%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Unknown: 5 / 5 / 100.00%; no SMS recipients (invalid dates).</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">SMSReceived</span>,</span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Unknown&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Same Day&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> &lt;= <span class="syn-number">7</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Short&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> &lt;= <span class="syn-number">14</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Moderate&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">LeadTimeDays</span> &lt;= <span class="syn-number">30</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Extended&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-string">&#x27;Long&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">LeadTimeGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">LeadTimeGroup</span>, <span class="syn-identifier">SMSReceived</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 38. Experiment: calculate previous appointment history with window functions</span></span>
+<span class="code-line"><span class="syn-comment">-- Exclude the current appointment date.</span></span>
+<span class="code-line"><span class="syn-comment">-- Preview: 20 records; earlier appointment counts correct.</span></span>
+<span class="code-line"><span class="syn-comment">-- All previewed previous no-show counts = 0.</span></span>
+<span class="code-line"><span class="syn-comment">-- Display DD/MM/YYYY; sort by original date.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%d/%m/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">  <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">  <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">  <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span>, <span class="syn-identifier">AppointmentDay</span>, <span class="syn-identifier">AppointmentID</span></span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">20</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 39. Validate previous no-show counts</span></span>
+<span class="code-line"><span class="syn-comment">-- Preview: 20 appointments with prior no-shows.</span></span>
+<span class="code-line"><span class="syn-comment">-- Same-day appointments share prior history.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%m/%d/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">  <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-identifier">QUALIFY</span> <span class="syn-identifier">PreviousNoShows</span> &gt; <span class="syn-number">0</span></span>
+<span class="code-line"><span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">  <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">  <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span>, <span class="syn-identifier">AppointmentDay</span>, <span class="syn-identifier">AppointmentID</span></span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">20</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 40. Compare no-show rates by previous attendance history</span></span>
+<span class="code-line"><span class="syn-comment">-- No recorded history: 66,290 appointments; 12,847 missed (19.38%).</span></span>
+<span class="code-line"><span class="syn-comment">-- No previous no-shows: 30,112 appointments; 5,677 missed (18.85%).</span></span>
+<span class="code-line"><span class="syn-comment">-- Previous no-shows: 14,125 appointments; 3,795 missed (26.87%).</span></span>
+<span class="code-line"><span class="syn-comment">-- History includes earlier dates in the dataset only.</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> <span class="syn-identifier">appointment_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%m/%d/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">    <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">    <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">    <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line">  <span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">    <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">    <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">    <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousAppointments</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;No Recorded History&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShows</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;No Previous No-Shows&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-string">&#x27;Previous No-Shows&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">HistoryGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-identifier">appointment_history</span></span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">HistoryGroup</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 41. Compare no-show rates by previous no-show frequency</span></span>
+<span class="code-line"><span class="syn-comment">-- No recorded history: 66,290 appointments; 12,847 missed (19.38%).</span></span>
+<span class="code-line"><span class="syn-comment">-- No previous no-shows: 30,112 appointments; 5,677 missed (18.85%).</span></span>
+<span class="code-line"><span class="syn-comment">-- One previous no-show: 10,483 appointments; 2,626 missed (25.05%).</span></span>
+<span class="code-line"><span class="syn-comment">-- Two previous no-shows: 2,368 appointments; 661 missed (27.91%).</span></span>
+<span class="code-line"><span class="syn-comment">-- Three or more: 1,274 appointments; 508 missed (39.87%).</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> <span class="syn-identifier">appointment_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%m/%d/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">    <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">    <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">    <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line">  <span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">    <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">    <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">    <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousAppointments</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;No Recorded History&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShows</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;No Previous No-Shows&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShows</span> = <span class="syn-number">1</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;One previous No-Show&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShows</span> = <span class="syn-number">2</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Two previous No-Shows&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShows</span> &gt;= <span class="syn-number">3</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Repeated No-Shows&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">HistoryGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-identifier">appointment_history</span></span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">HistoryGroup</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 42. Calculate previous no-show percentages</span></span>
+<span class="code-line"><span class="syn-comment">-- Preview: 16 NULL rates; 4 rates of 0%.</span></span>
+<span class="code-line"><span class="syn-comment">-- SAFE_DIVIDE returns NULL for no prior history.</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> <span class="syn-identifier">appointment_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%m/%d/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">    <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">    <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">    <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line">  <span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">    <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">    <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">    <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">PreviousNoShows</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>(<span class="syn-identifier">SAFE_DIVIDE</span>(<span class="syn-identifier">PreviousNoShows</span>, <span class="syn-identifier">PreviousAppointments</span>) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShowRate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-identifier">appointment_history</span></span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">20</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 43. Validate positive previous no-show percentages</span></span>
+<span class="code-line"><span class="syn-comment">-- Preview: 20 positive rates; 1/4 = 25%, 2/5 = 40%, 1/3 = 33.33%, 1/1 = 100%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Small histories can produce extreme rates.</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> <span class="syn-identifier">appointment_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%m/%d/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">    <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">    <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">    <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line">  <span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">    <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">    <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">    <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">  <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">PreviousNoShows</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>(<span class="syn-identifier">SAFE_DIVIDE</span>(<span class="syn-identifier">PreviousNoShows</span>, <span class="syn-identifier">PreviousAppointments</span>) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShowRate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-identifier">appointment_history</span></span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> <span class="syn-identifier">PreviousNoShows</span> &gt; <span class="syn-number">0</span></span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">20</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 44. Compare current no-show rates by historical appointment volume and no-show rate</span></span>
+<span class="code-line"><span class="syn-comment">-- History volume / historical rate: appointments / missed / current no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- No recorded history: 66,290 / 12,847 / 19.38%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Limited / consistent: 24,391 / 4,782 / 19.61%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Limited / moderate: 2,530 / 658 / 26.01%; limited / all missed: 5,038 / 1,429 / 28.36%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Moderate / consistent: 4,247 / 781 / 18.39%; moderate / low: 1,156 / 259 / 22.40%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Moderate / moderate: 1,917 / 513 / 26.76%; moderate / high: 761 / 259 / 34.03%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Moderate / all missed: 217 / 109 / 50.23%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Extensive / consistent: 1,474 / 114 / 7.73%; extensive / low: 1,621 / 242 / 14.93%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Extensive / moderate: 616 / 165 / 26.79%; extensive / high: 222 / 119 / 53.60%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Extensive / all missed: 47 / 42 / 89.36%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Total: 110,527 appointments; 22,319 missed. Not distinct patient counts.</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> <span class="syn-identifier">appointment_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    <span class="syn-identifier">PatientID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">AppointmentID</span>,</span>
+<span class="code-line">    <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%m/%d/%Y&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentDate</span>,</span>
+<span class="code-line">    <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">    <span class="syn-keyword">COUNT</span>(*) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousAppointments</span>,</span>
+<span class="code-line">    <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-identifier">OVER</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShows</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line">  <span class="syn-identifier">WINDOW</span> <span class="syn-identifier">patient_history</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">    <span class="syn-identifier">PARTITION</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">PatientID</span></span>
+<span class="code-line">    <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">UNIX_DATE</span>(<span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>))</span>
+<span class="code-line">    <span class="syn-identifier">RANGE</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-identifier">UNBOUNDED</span> <span class="syn-identifier">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-number">1</span> <span class="syn-identifier">PRECEDING</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">), <span class="syn-identifier">attendance_rates</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    <span class="syn-identifier">SAFE_DIVIDE</span>(<span class="syn-identifier">PreviousNoShows</span>, <span class="syn-identifier">PreviousAppointments</span>) * <span class="syn-number">100</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">PreviousNoShowRate</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-identifier">appointment_history</span></span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousAppointments</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;No Recorded History&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousAppointments</span> &lt;= <span class="syn-number">2</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Limited History&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousAppointments</span> &lt;= <span class="syn-number">5</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Moderate History&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-string">&#x27;Extensive History&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">HistoryVolumeGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShowRate</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;No Recorded History&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShowRate</span> = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Consistent Attendance&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShowRate</span> &lt;= <span class="syn-number">25</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Low NS Rate&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShowRate</span> &lt;= <span class="syn-number">50</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Moderate NS Rate&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">PreviousNoShowRate</span> &lt; <span class="syn-number">100</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;High NS Rate&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-string">&#x27;All Previous Appointments Missed&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">HistoryRateGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-identifier">attendance_rates</span></span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">HistoryVolumeGroup</span>, <span class="syn-identifier">HistoryRateGroup</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 45. Compare no-show rates by appointment weekday</span></span>
+<span class="code-line"><span class="syn-comment">-- Weekday: appointments / missed / no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- Monday: 22,715 / 4,690 / 20.65%; Tuesday: 25,640 / 5,152 / 20.09%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Wednesday: 25,867 / 5,093 / 19.69%; Thursday: 17,247 / 3,338 / 19.35%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Friday: 19,019 / 4,037 / 21.23%; Saturday: 39 / 9 / 23.08%.</span></span>
+<span class="code-line"><span class="syn-comment">-- No Sunday records. Saturday rate is based on only 39 appointments.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">FORMAT_DATE</span>(<span class="syn-string">&#x27;%A&#x27;</span>, <span class="syn-function">DATE</span>(<span class="syn-identifier">AppointmentDay</span>)) <span class="syn-keyword">AS</span> <span class="syn-identifier">AppointmentWeekday</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">AppointmentWeekday</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 46. Compare no-show rates by age group</span></span>
+<span class="code-line"><span class="syn-comment">-- Age group: appointments / missed / no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- Children: 21,036 / 4,307 / 20.47%; adolescents: 6,343 / 1,690 / 26.64%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Young adults: 24,246 / 5,814 / 23.98%; middle-aged adults: 44,499 / 8,275 / 18.60%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Older adults: 14,402 / 2,233 / 15.50%; unknown: 1 / 0 / 0.00%.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">CASE</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Age</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Unknown&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Age</span> &lt;= <span class="syn-number">12</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Children&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Age</span> &lt;= <span class="syn-number">17</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Adolescents&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Age</span> &lt;= <span class="syn-number">34</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Young Adults&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">WHEN</span> <span class="syn-identifier">Age</span> &lt;= <span class="syn-number">64</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#x27;Middle-Aged Adults&#x27;</span></span>
+<span class="code-line">    <span class="syn-keyword">ELSE</span> <span class="syn-string">&#x27;Older Adults&#x27;</span></span>
+<span class="code-line">  <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">AgeGroup</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>((<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">AgeGroup</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 47. Experiment: use UNPIVOT to compare demographics and health conditions</span></span>
+<span class="code-line"><span class="syn-comment">-- UNPIVOT converts columns to rows.</span></span>
+<span class="code-line"><span class="syn-comment">-- CAST aligns types; COALESCE retains unknown values.</span></span>
+<span class="code-line"><span class="syn-comment">-- Category: appointments / missed / no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- Alcoholism 0: 107,167 / 21,642 / 20.19%; 1: 3,360 / 677 / 20.15%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Diabetes 0: 102,584 / 20,889 / 20.36%; 1: 7,943 / 1,430 / 18.00%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Gender F: 71,840 / 14,594 / 20.31%; M: 38,687 / 7,725 / 19.97%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Handicap 0: 108,286 / 21,912 / 20.24%; 1: 2,042 / 366 / 17.92%; Unknown: 199 / 41 / 20.60%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Hypertension 0: 88,726 / 18,547 / 20.90%; 1: 21,801 / 3,772 / 17.30%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Per factor: 110,527 appointments; 22,319 missed. Do not sum across factors.</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> <span class="syn-identifier">factor_data</span> <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    <span class="syn-identifier">NoShow</span>,</span>
+<span class="code-line">    <span class="syn-identifier">Gender</span>,</span>
+<span class="code-line">    <span class="syn-keyword">CAST</span>(<span class="syn-identifier">Hypertension</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">STRING</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">Hypertension</span>,</span>
+<span class="code-line">    <span class="syn-keyword">CAST</span>(<span class="syn-identifier">Diabetes</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">STRING</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">Diabetes</span>,</span>
+<span class="code-line">    <span class="syn-keyword">CAST</span>(<span class="syn-identifier">Alcoholism</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">STRING</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">Alcoholism</span>,</span>
+<span class="code-line">    <span class="syn-keyword">COALESCE</span>(<span class="syn-keyword">CAST</span>(<span class="syn-identifier">Handicap</span> <span class="syn-keyword">AS</span> <span class="syn-identifier">STRING</span>), <span class="syn-string">&#x27;Unknown&#x27;</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">Handicap</span></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">Factor</span>,</span>
+<span class="code-line">  <span class="syn-identifier">Category</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>(<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-identifier">factor_data</span></span>
+<span class="code-line"><span class="syn-identifier">UNPIVOT</span> (</span>
+<span class="code-line">  <span class="syn-identifier">Category</span> <span class="syn-keyword">FOR</span> <span class="syn-identifier">Factor</span> <span class="syn-keyword">IN</span> (</span>
+<span class="code-line">    <span class="syn-identifier">Gender</span>, <span class="syn-identifier">Hypertension</span>, <span class="syn-identifier">Diabetes</span>, <span class="syn-identifier">Alcoholism</span>, <span class="syn-identifier">Handicap</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">Factor</span>, <span class="syn-identifier">Category</span></span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">Factor</span>, <span class="syn-identifier">Category</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 48. Experiment: use HAVING to filter grouped neighborhood results</span></span>
+<span class="code-line"><span class="syn-comment">-- HAVING filters groups with at least 100 appointments.</span></span>
+<span class="code-line"><span class="syn-comment">-- Exploratory cutoff; top 10 rates.</span></span>
+<span class="code-line"><span class="syn-comment">-- Neighborhood: appointments / missed / no-show rate.</span></span>
+<span class="code-line"><span class="syn-comment">-- SANTOS DUMONT: 1,276 / 369 / 28.92%; SANTA CECÍLIA: 448 / 123 / 27.46%.</span></span>
+<span class="code-line"><span class="syn-comment">-- SANTA CLARA: 506 / 134 / 26.48%; ITARARÉ: 3,514 / 923 / 26.27%.</span></span>
+<span class="code-line"><span class="syn-comment">-- JESUS DE NAZARETH: 2,853 / 696 / 24.40%; HORTO: 175 / 42 / 24.00%.</span></span>
+<span class="code-line"><span class="syn-comment">-- ILHA DO PRÍNCIPE: 2,266 / 532 / 23.48%; CARATOÍRA: 2,565 / 591 / 23.04%.</span></span>
+<span class="code-line"><span class="syn-comment">-- ANDORINHAS: 2,262 / 521 / 23.03%; PRAIA DO SUÁ: 1,288 / 294 / 22.83%.</span></span>
+<span class="code-line"><span class="syn-comment">-- Dictionary: appointment neighborhood, not patient residence.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-identifier">Neighborhood</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">ROUND</span>(<span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) / <span class="syn-keyword">COUNT</span>(*) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">no_show_rate</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">Neighborhood</span></span>
+<span class="code-line"><span class="syn-keyword">HAVING</span> <span class="syn-keyword">COUNT</span>(*) &gt;= <span class="syn-number">100</span></span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> <span class="syn-identifier">no_show_rate</span> <span class="syn-keyword">DESC</span></span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">10</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 49. Rename Neighborhood to AppointmentLocation</span></span>
+<span class="code-line"><span class="syn-comment">-- Appointment neighborhood; not patient residence or clinic ID.</span></span>
+<span class="code-line"><span class="syn-comment">-- Result: column renamed.</span></span>
+<span class="code-line"><span class="syn-keyword">ALTER</span> <span class="syn-keyword">TABLE</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`</span>
+<span class="code-line"><span class="syn-keyword">RENAME</span> <span class="syn-keyword">COLUMN</span> <span class="syn-identifier">Neighborhood</span> <span class="syn-keyword">TO</span> <span class="syn-identifier">AppointmentLocation</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- 50. Final validation of the cleaned dataset</span></span>
+<span class="code-line"><span class="syn-comment">-- Results: 110,527 appointments; 110,527 unique appointments; 62,299 unique patients.</span></span>
+<span class="code-line"><span class="syn-comment">-- Missed appointments = 22,319; missing appointment locations = 0.</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(*) <span class="syn-keyword">AS</span> <span class="syn-identifier">total_appointments</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">AppointmentID</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_appointments</span>,</span>
+<span class="code-line">  <span class="syn-keyword">COUNT</span>(<span class="syn-keyword">DISTINCT</span> <span class="syn-identifier">PatientID</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">unique_patients</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">NoShow</span> = <span class="syn-keyword">TRUE</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missed_appointments</span>,</span>
+<span class="code-line">  <span class="syn-identifier">COUNTIF</span>(<span class="syn-identifier">AppointmentLocation</span> <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> <span class="syn-identifier">missing_locations</span></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> `<span class="syn-identifier">YOUR_PROJECT_ID</span>.<span class="syn-identifier">P1MANS</span>.<span class="syn-identifier">MANS_cleaned</span>`;</span></code></pre></section><div class="back-to-top-wrap"><a class="btn outline back-to-top" href="#top">↑ Back to Top</a></div>
+</main>
+<footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
+</div>
+</body>
+</html>

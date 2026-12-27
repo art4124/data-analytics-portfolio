@@ -4,7 +4,7 @@ A responsive portfolio site for work in healthcare, people/workforce, and behavi
 
 **Website:** https://art4124.github.io/data-analytics-portfolio/
 
-> **Project status:** Project 02, Employee Attrition & Workforce Analytics, is completed. Other listed projects remain planned; their previews are illustrative only.
+> **Project status:** Projects 01 (Patient Access & Healthcare Operations) and 02 (Employee Attrition & Workforce Analytics) are completed. Other listed projects remain planned; their previews are illustrative only.
 
 ## What's included
 
@@ -18,7 +18,7 @@ A responsive portfolio site for work in healthcare, people/workforce, and behavi
 
 | Case study | Current status |
 | --- | --- |
-| Patient access and appointment no-shows | Planned |
+| Patient access and appointment no-shows | [Completed: case study, data, code and Tableau dashboard](https://art4124.github.io/data-analytics-portfolio/patient-access.html) |
 | Employee attrition and workforce analytics | [Completed: case study, data, code and Tableau dashboard](https://art4124.github.io/data-analytics-portfolio/employee-attrition.html) |
 | Behavioral and mental well-being analysis | Planned |
 | Student engagement and academic outcomes | Planned |

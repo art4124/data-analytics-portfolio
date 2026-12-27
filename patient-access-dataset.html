@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Browse the medical appointment datasets used in Project 01.">
+<title>Patient Access Datasets | Alanna Thornton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261226-2">
+<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="category.css?v=2">
+<script src="language.js?v=10" defer></script>
+<script src="contact-language.js?v=3" defer></script>
+<link rel="stylesheet" href="case-study.css?v=2">
+<script src="patient-access-data.js"></script>
+<style>
+.dataset-controls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:18px 0 12px}
+.dataset-controls label{display:flex;flex-direction:column;gap:5px;color:var(--plum);font-weight:600;font-size:13px}
+.dataset-controls .dataset-search{flex:1;min-width:min(240px,100%)}
+.dataset-controls input,.dataset-controls select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:7px;padding:9px 12px;color:var(--text);font:inherit;background:#fff}
+.dataset-controls button,.dataset-pagination button{min-height:42px;padding:9px 16px;border:1px solid #9567aa;border-radius:7px;background:#fff;color:#684177;font:600 13px Inter,sans-serif;cursor:pointer}
+.dataset-controls button:hover,.dataset-pagination button:hover:not(:disabled){background:#f0e9f4}
+.dataset-controls :focus-visible,.dataset-pagination :focus-visible,.dataset-table-scroll:focus-visible{outline:2px solid #8750a1;outline-offset:2px}
+.dataset-table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.dataset-table{border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.5;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
+.dataset-table th,.dataset-table td{padding:9px 12px;border-bottom:1px solid #eee9ef;border-right:1px solid #eee9ef;text-align:left;white-space:nowrap}
+.dataset-table thead th{background:#eee7f3;color:#41264d;font-weight:700}
+.dataset-table tbody tr:nth-child(even){background:#fcfafc}
+.dataset-table td:first-child,.dataset-table th:first-child{position:sticky;left:0;background:#f3edf6;z-index:1;font-size:11px;color:#685970;min-width:52px;text-align:right}
+.dataset-table tr:last-child td{border-bottom:0}
+.dataset-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.dataset-pagination button:disabled{opacity:.5;cursor:default}
+.dataset-pagination span{font-size:13px;color:var(--muted)}
+.dataset-status{font-size:13px;color:var(--muted);margin:0 0 8px}
+@media(max-width:520px){.dataset-pagination button{padding:8px 12px}}
+</style>
+</head>
+<body id="top">
+<div class="page-shell">
+<header class="site-header">
+<div class="wordmark"><strong>Alanna Thornton</strong><span>PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS</span></div>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="nav-dropdown">
+<a class="active" href="projects.html">Projects</a>
+<div class="nav-dropdown-menu" aria-label="Project categories">
+<a href="projects.html?category=healthcare">Healthcare</a>
+<a href="projects.html?category=workforce">Workforce</a>
+<a href="projects.html?category=behavioral">Behavioral</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="about.html">About</a>
+<div class="nav-dropdown-menu" aria-label="About sections">
+<a href="about.html#who-i-am">Who I Am</a>
+<a href="about.html#work-experience">Work Experience</a>
+<a href="about.html#education">Education</a>
+</div>
+</div>
+<a href="index.html#skills">Skills</a>
+<a class="connect" data-contact-nav href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="category-page case-study">
+<nav class="case-breadcrumb" aria-label="Case study navigation"><a href="patient-access.html">← Patient Access Case Study</a></nav>
+<section class="case-hero"><p class="kicker">PROJECT 01 · DATA SOURCE</p><h1 id="dataset-title">Appointment datasets</h1><p id="dataset-description">Browse the original and cleaned appointment records.</p><div class="case-links"><a class="btn outline" href="?data=raw">Raw dataset</a><a class="btn outline" href="?data=cleaned">Cleaned dataset</a><button class="btn primary" id="download" type="button" disabled>Download CSV ↓</button></div></section>
+<section class="case-section"><h2>Appointment records</h2><p>Search any field and scroll horizontally to see all columns. Searching and pagination do not modify the dataset.</p>
+<div class="dataset-controls"><label class="dataset-search" for="dataset-search">Search data<input id="dataset-search" type="search" placeholder="Search any field" disabled></label><button id="dataset-clear" type="button" disabled>Clear</button><label for="dataset-size">Rows per page<select id="dataset-size" disabled><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label></div>
+<p class="dataset-status" id="dataset-status" role="status" aria-live="polite">Loading CSV…</p>
+<div class="dataset-table-scroll" role="region" aria-label="Scrollable appointment dataset" tabindex="0"><table class="dataset-table" id="dataset-table" aria-label="Medical appointment records" hidden><thead></thead><tbody></tbody></table></div>
+<div class="dataset-pagination" aria-label="Dataset pagination"><button type="button" id="dataset-prev" disabled>← Previous</button><span id="dataset-page" aria-live="polite">Page 1</span><button type="button" id="dataset-next" disabled>Next →</button></div>
+<noscript><p>Enable JavaScript to browse or download the CSV.</p></noscript>
+<p class="case-note">Dataset credit: Joni Hoppen and Aquarela Analytics, <a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer">Medical Appointment No Shows (Kaggle)</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. The cleaned derivative is shared under the same license for noncommercial educational use. The original supplied CSV is unchanged.</p>
+</section><div class="back-to-top-wrap"><a class="btn outline back-to-top" href="#top">↑ Back to Top</a></div>
+</main>
+<script>
+(function(){
+"use strict";
+const cleaned=new URLSearchParams(location.search).get("data")==="cleaned";
+const file=cleaned?"MANS_Cleaned_Sorted.csv":"MANS_Raw.csv";
+const download=document.getElementById("download");
+document.getElementById("dataset-title").textContent=cleaned?"Cleaned dataset":"Raw dataset";
+document.getElementById("dataset-description").textContent=cleaned?"Analysis-ready CSV: 110,527 appointments and 16 fields, sorted by patient ID, appointment date, booking timestamp and appointment ID.":"Original CSV: 110,527 appointments and 14 fields, in original row order.";
+let csvBlob;
+const search=document.getElementById("dataset-search"),size=document.getElementById("dataset-size"),clear=document.getElementById("dataset-clear");
+const table=document.getElementById("dataset-table"),thead=table.querySelector("thead"),tbody=table.querySelector("tbody"),status=document.getElementById("dataset-status"),pageLabel=document.getElementById("dataset-page"),prev=document.getElementById("dataset-prev"),next=document.getElementById("dataset-next");
+let headers=[],records=[],matches=[],page=0;
+function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'');
+ const records=[];let row=[],field="",quoted=false;
+ for(let i=0;i<text.length;i++){
+   const ch=text[i];
+   if(quoted){
+    if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}
+    else field+=ch;
+   }else if(ch==='"' && field==="")quoted=true;
+   else if(ch===','){row.push(field);field="";}
+   else if(ch==='\r' || ch==='\n'){
+     if(ch==='\r'&&text[i+1]==='\n')i++;
+     row.push(field);records.push(row);row=[];field="";
+   }else field+=ch;
+ }
+ if(quoted) throw Error("Unterminated CSV field");
+ if(field!==""||row.length){row.push(field);records.push(row);}
+ return records;
+}
+function makeCell(tag,value){const cell=document.createElement(tag);cell.textContent=value;return cell;}
+function draw(){
+ const pageSize=Number(size.value),n=matches.length,pages=Math.max(1,Math.ceil(n/pageSize));
+ page=Math.min(Math.max(0,page),pages-1);
+ const start=page*pageSize,end=Math.min(n,start+pageSize);
+ const fragment=document.createDocumentFragment();
+ for(const record of matches.slice(start,end)){
+   const tr=document.createElement("tr");tr.appendChild(makeCell("td",String(record.number)));
+   for(const field of record.values)tr.appendChild(makeCell("td",field));
+   fragment.appendChild(tr);
+ }
+ tbody.replaceChildren(fragment);
+ status.textContent=n?"Showing "+(start+1).toLocaleString()+"–"+end.toLocaleString()+" of "+n.toLocaleString()+" rows · "+headers.length+" columns":"No matching rows.";
+ pageLabel.textContent="Page "+(page+1)+" / "+pages;
+ prev.disabled=page===0;next.disabled=page>=pages-1;
+}
+function filter(){
+ const q=search.value.trim().toLowerCase();
+ matches=q?records.filter(record=>record.values.some(value=>value.toLowerCase().includes(q))):records;
+ page=0;draw();
+}
+async function init(){
+ try{
+  const result=await loadAppointmentCsv(cleaned?"cleaned":"raw");
+  csvBlob=result.blob;
+  const parsed=parseCsv(await csvBlob.text());
+  if(parsed.length!==110528)throw Error("Unexpected record count");
+  download.disabled=false;
+  download.addEventListener("click",()=>downloadAppointmentCsv(csvBlob,file));
+  headers=parsed.shift();
+  if(!headers||!headers.length||parsed.some(row=>row.length!==headers.length))throw Error("Invalid CSV shape");
+  records=parsed.map((values,index)=>({values,number:index+1}));
+  const tr=document.createElement("tr");
+  for(const name of ["Row",...headers]){let th=makeCell("th",name);th.scope="col";tr.appendChild(th);}
+  thead.replaceChildren(tr);table.hidden=false;
+  search.disabled=size.disabled=clear.disabled=false;
+  search.addEventListener("input",filter);size.addEventListener("change",()=>{page=0;draw();});
+  clear.addEventListener("click",()=>{search.value="";filter();search.focus();});
+  prev.addEventListener("click",()=>{page--;draw();});
+  next.addEventListener("click",()=>{page++;draw();});
+  filter();
+ }catch(error){status.textContent="The dataset could not be loaded. Try refreshing this page in a modern browser.";prev.disabled=next.disabled=true;}
+}
+init();
+})();</script><footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
+</div>
+</body>
+</html>
