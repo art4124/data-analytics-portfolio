@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Pharmacy utilization BigQuery execution log and validation.">
+<title>SQL execution log | Alanna Thornton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261226-2">
+<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="category.css?v=2">
+<script src="language.js?v=9" defer></script>
+<script src="contact-language.js?v=3" defer></script>
+<link rel="stylesheet" href="case-study.css?v=3">
+</head>
+<body id="top">
+<div class="page-shell">
+<header class="site-header">
+<div class="wordmark"><strong>Alanna Thornton</strong><span>PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS</span></div>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="nav-dropdown">
+<a class="active" href="projects.html">Projects</a>
+<div class="nav-dropdown-menu" aria-label="Project categories">
+<a href="projects.html?category=healthcare">Healthcare</a>
+<a href="projects.html?category=workforce">Workforce</a>
+<a href="projects.html?category=behavioral">Behavioral</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="about.html">About</a>
+<div class="nav-dropdown-menu" aria-label="About sections">
+<a href="about.html#who-i-am">Who I Am</a>
+<a href="about.html#work-experience">Work Experience</a>
+<a href="about.html#education">Education</a>
+</div>
+</div>
+<a href="index.html#skills">Skills</a>
+<a class="connect" data-contact-nav href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="category-page case-study"><nav class="case-breadcrumb"><a href="pharmacy-utilization.html">← Pharmacy Utilization Case Study</a></nav><section class="case-hero"><p class="kicker">PROJECT 05 · ANALYSIS RECORD</p><h1>SQL execution log</h1><p>GoogleSQL (BigQuery) · Recorded queries and validation. Project ID replaced with a placeholder.</p><a class="btn outline" href="case-studies/pharmacy-utilization/Project_05_SQL_Execution_Log.sql" download>Download SQL ↓</a></section><section class="case-section"><pre class="record-code"><code><span class="code-line"><span class="syn-comment">-- Project 05: Pharmacy Utilization &amp; Medication Cost Analytics</span></span>
+<span class="code-line"><span class="syn-comment">-- SQL Execution Log</span></span>
+<span class="code-line"><span class="syn-comment">-- Analyst: Alanna Thornton</span></span>
+<span class="code-line"><span class="syn-comment">-- Dialect: GoogleSQL (BigQuery)</span></span>
+<span class="code-line"><span class="syn-comment">-- Dataset: YOUR_PROJECT_ID.P5BCV</span></span>
+<span class="code-line"><span class="syn-comment">-- Statements are recorded in execution order; run individually.</span></span>
+<span class="code-line"><span class="syn-comment">-- Notes summarize outcomes without output dumps.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 01: Validate PDE raw schema</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  column_name,</span>
+<span class="code-line">  data_type,</span>
+<span class="code-line">  is_nullable</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> table_name = <span class="syn-string">&#39;pde_raw&#39;</span></span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> ordinal_position;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">36</span> column names and their order match the original PDE file. All fields are nullable</span>
+<span class="code-line">STRINGs to preserve source formats and leading zeros before controlled type conversion.</span>
+<span class="code-line">No schema discrepancies were found.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"><span class="syn-comment">-- Query 02: Validate beneficiary raw schema</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  column_name,</span>
+<span class="code-line">  data_type,</span>
+<span class="code-line">  is_nullable</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> table_name = <span class="syn-string">&#39;beneficiary_raw&#39;</span></span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> ordinal_position;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">185</span> column names and their order match the combined source file. All fields are</span>
+<span class="code-line">nullable STRINGs. No schema discrepancies were found.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 03: Confirm raw table schema counts</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  table_name,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_columns,</span>
+<span class="code-line">  COUNTIF(data_type = <span class="syn-string">&#39;STRING&#39;</span>) <span class="syn-keyword">AS</span> string_columns,</span>
+<span class="code-line">  COUNTIF(is_nullable = <span class="syn-string">&#39;YES&#39;</span>) <span class="syn-keyword">AS</span> nullable_columns</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> table_name <span class="syn-keyword">IN</span> (<span class="syn-string">&#39;pde_raw&#39;</span>, <span class="syn-string">&#39;beneficiary_raw&#39;</span>)</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> table_name</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> table_name;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Both tables contain the expected <span class="syn-number">221</span> columns <span class="syn-keyword">in</span> total. Every field is a nullable STRING,</span>
+<span class="code-line">confirming the intended raw schemas.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 04: Reconcile raw table record counts</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;pde_raw&#39;</span> <span class="syn-keyword">AS</span> table_name,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">UNION</span> <span class="syn-keyword">ALL</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;beneficiary_raw&#39;</span> <span class="syn-keyword">AS</span> table_name,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_raw`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Both table counts match the source files: <span class="syn-number">515</span>,<span class="syn-number">520</span> prescription events and <span class="syn-number">86</span>,<span class="syn-number">917</span></span>
+<span class="code-line">beneficiary-year records. No row-count discrepancies were found during <span class="syn-keyword">import</span>.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 05: Validate prescription event IDs</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> COUNT(DISTINCT PDE_ID) <span class="syn-keyword">AS</span> unique_pdeid</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">515</span>,<span class="syn-number">520</span> prescription event IDs are distinct, matching the total record count. No</span>
+<span class="code-line">duplicate or <span class="syn-keyword">NULL</span> PDE IDs were found.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 06: Count distinct beneficiaries across all years</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> COUNT(DISTINCT BENE_ID) <span class="syn-keyword">AS</span> unique_bene</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">The <span class="syn-number">86</span>,<span class="syn-number">917</span> beneficiary-year records represent <span class="syn-number">10</span>,<span class="syn-number">000</span> distinct beneficiaries. This matches</span>
+<span class="code-line">the combined source file. Repeated IDs across enrollment years are expected.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 07: Validate annual beneficiary uniqueness</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> </span>
+<span class="code-line">  BENE_ENROLLMT_REF_YR,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records,</span>
+<span class="code-line">COUNT(DISTINCT BENE_ID) <span class="syn-keyword">AS</span> unique_bene</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_raw`</span></span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> BENE_ENROLLMT_REF_YR</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> BENE_ENROLLMT_REF_YR</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">11</span> annual counts match the original files (<span class="syn-number">2015</span>–<span class="syn-number">2025</span>), <span class="syn-keyword">with</span> one distinct beneficiary</span>
+<span class="code-line">ID per record within each year. The beneficiary ID and enrollment year combination is</span>
+<span class="code-line">unique, supporting a many-to-one join <span class="syn-keyword">from</span> prescription events.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 08: Check missing values in the PDE table using dynamic SQL</span></span>
+<span class="code-line"><span class="syn-keyword">EXECUTE</span> <span class="syn-keyword">IMMEDIATE</span>(</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> CONCAT(</span>
+<span class="code-line">    <span class="syn-string">&#39;SELECT &#39;</span>, </span>
+<span class="code-line">    STRING_AGG(</span>
+<span class="code-line">      FORMAT(</span>
+<span class="code-line">        <span class="syn-string">&quot;COUNTIF(`%s` IS NULL OR TRIM(`%s`) = &#39;&#39;) AS `%s`&quot;</span>, </span>
+<span class="code-line">        column_name, column_name, column_name</span>
+<span class="code-line">      ),</span>
+<span class="code-line">      <span class="syn-string">&#39;, &#39;</span> <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> ordinal_position</span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="syn-string">&#39; FROM `YOUR_PROJECT_ID.P5BCV.pde_raw`&#39;</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">   <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line">   <span class="syn-keyword">WHERE</span> table_name = <span class="syn-string">&#39;pde_raw&#39;</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Thirty columns contain no missing values. DSPNSNG_STUS_CD, ADJSTMT_DLTN_CD, NSTD_FRMT_CD,</span>
+<span class="code-line">PRCNG_EXCPTN_CD and SUBMSN_CLR_CD are entirely missing. CTSTRPHC_CVRG_CD is missing <span class="syn-keyword">in</span></span>
+<span class="code-line"><span class="syn-number">499</span>,<span class="syn-number">982</span> records (<span class="syn-number">96.99</span>%). All <span class="syn-number">36</span> counts match the original CSV. Preserve source records</span>
+<span class="code-line">and review field definitions before interpreting missing codes.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 09: Check missing values in the beneficiary table using dynamic SQL</span></span>
+<span class="code-line"><span class="syn-keyword">EXECUTE</span> <span class="syn-keyword">IMMEDIATE</span>(</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> CONCAT(</span>
+<span class="code-line">    <span class="syn-string">&#39;SELECT &#39;</span>, </span>
+<span class="code-line">    STRING_AGG(</span>
+<span class="code-line">      FORMAT(</span>
+<span class="code-line">        <span class="syn-string">&quot;COUNTIF(`%s` IS NULL OR TRIM(`%s`) = &#39;&#39;) AS `%s`&quot;</span>, </span>
+<span class="code-line">        column_name, column_name, column_name</span>
+<span class="code-line">      ),</span>
+<span class="code-line">      <span class="syn-string">&#39;, &#39;</span> <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> ordinal_position</span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="syn-string">&#39; FROM `YOUR_PROJECT_ID.P5BCV.beneficiary_raw`&#39;</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">   <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line">   <span class="syn-keyword">WHERE</span> table_name = <span class="syn-string">&#39;beneficiary_raw&#39;</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">185</span> missing-value counts match the original files. Thirty-four columns are complete,</span>
+<span class="code-line"><span class="syn-number">28</span> are entirely missing, and <span class="syn-number">123</span> are partially missing. Beneficiary ID, enrollment year,</span>
+<span class="code-line">age, sex, Part D coverage months and dual eligibility months contain no missing values.</span>
+<span class="code-line">Retain raw records and review codebook definitions before interpreting missing enrollment</span>
+<span class="code-line">codes.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 10: Validate prescription service date range</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  MIN(SAFE.PARSE_DATE(<span class="syn-string">&#39;%d-%b-%Y&#39;</span>, SRVC_DT)) <span class="syn-keyword">AS</span> earliest_date,</span>
+<span class="code-line">  MAX(SAFE.PARSE_DATE(<span class="syn-string">&#39;%d-%b-%Y&#39;</span>, SRVC_DT)) <span class="syn-keyword">AS</span> latest_date</span>
+<span class="code-line"><span class="syn-keyword">FROM</span><span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Service dates range <span class="syn-keyword">from</span> <span class="syn-number">2015</span>-<span class="syn-number">03</span>-<span class="syn-number">08</span> to <span class="syn-number">2023</span>-<span class="syn-number">03</span>-<span class="syn-number">03</span>, matching the original PDE file. Use</span>
+<span class="code-line"><span class="syn-number">2016</span>–<span class="syn-number">2022</span> <span class="syn-keyword">for</span> full-year comparisons. Query <span class="syn-number">11</span> confirms zero date parsing failures.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 11: Validate service and payment date conversions</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  COUNTIF(SAFE.PARSE_DATE(<span class="syn-string">&#39;%d-%b-%Y&#39;</span>, SRVC_DT) <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_service,</span>
+<span class="code-line">  COUNTIF(SAFE.PARSE_DATE(<span class="syn-string">&#39;%d-%b-%Y&#39;</span>, PD_DT) <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_payment</span>
+<span class="code-line"><span class="syn-keyword">FROM</span><span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">515</span>,<span class="syn-number">520</span> service dates and payment dates convert successfully to DATE. No missing or</span>
+<span class="code-line">invalid date conversions were found.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 12: Validate conversion of core prescription numeric fields</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  COUNTIF(SAFE_CAST(TOT_RX_CST_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_total_cost,</span>
+<span class="code-line">  COUNTIF(SAFE_CAST(PTNT_PAY_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_ptp,</span>
+<span class="code-line">  COUNTIF(SAFE_CAST(QTY_DSPNSD_NUM <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_quantity,</span>
+<span class="code-line">  COUNTIF(SAFE_CAST(DAYS_SUPLY_NUM <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_supp_day</span>
+<span class="code-line"><span class="syn-keyword">FROM</span><span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All four fields converted successfully <span class="syn-keyword">for</span> all <span class="syn-number">515</span>,<span class="syn-number">520</span> records. NUMERIC preserves decimal</span>
+<span class="code-line">precision <span class="syn-keyword">for</span> costs and quantity, while INT64 supports whole-number days supplied. Valid</span>
+<span class="code-line">conversion does not establish that values are within reasonable ranges.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 13: Inspect prescription numeric ranges using a CTE and UNPIVOT</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> prescription_values <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    SAFE_CAST(TOT_RX_CST_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> total_cost,</span>
+<span class="code-line">    SAFE_CAST(PTNT_PAY_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> patient_payment,</span>
+<span class="code-line">    SAFE_CAST(QTY_DSPNSD_NUM <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> quantity,</span>
+<span class="code-line">    SAFE_CAST(DAYS_SUPLY_NUM <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> days_supplied</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  variable,</span>
+<span class="code-line">  MIN(value) <span class="syn-keyword">AS</span> min_value,</span>
+<span class="code-line">  MAX(value) <span class="syn-keyword">AS</span> max_value</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> prescription_values</span>
+<span class="code-line"><span class="syn-keyword">UNPIVOT</span> (</span>
+<span class="code-line">  value FOR variable <span class="syn-keyword">IN</span> (</span>
+<span class="code-line">    total_cost,</span>
+<span class="code-line">    patient_payment,</span>
+<span class="code-line">    quantity,</span>
+<span class="code-line">    days_supplied</span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> variable;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Total cost ranges <span class="syn-keyword">from</span> $<span class="syn-number">0.13</span> to $<span class="syn-number">17</span>,<span class="syn-number">392.28</span>; patient payment <span class="syn-keyword">from</span> $<span class="syn-number">0</span> to $<span class="syn-number">6</span>,<span class="syn-number">115.53</span>;</span>
+<span class="code-line">quantity <span class="syn-keyword">from</span> <span class="syn-number">1</span> to <span class="syn-number">120</span>; days supplied <span class="syn-keyword">from</span> <span class="syn-number">1</span> to <span class="syn-number">90</span>. No negative costs or nonpositive</span>
+<span class="code-line">quantities or days supplied were found. <span class="syn-keyword">UNPIVOT</span> simplifies repeated range checks and uses</span>
+<span class="code-line">a common NUMERIC type.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 14: Validate brand and generic codes</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  BRND_GNRC_CD,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_events,</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> BRND_GNRC_CD</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> BRND_GNRC_CD</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">The CMS PDE codebook defines B <span class="syn-keyword">as</span> brand and G <span class="syn-keyword">as</span> generic, <span class="syn-keyword">as</span> reported by the plan. Brand</span>
+<span class="code-line">events total <span class="syn-number">258</span>,<span class="syn-number">465</span> and generic events total <span class="syn-number">257</span>,<span class="syn-number">055</span>. The counts reconcile to all</span>
+<span class="code-line"><span class="syn-number">515</span>,<span class="syn-number">520</span> PDE records, <span class="syn-keyword">with</span> no missing or unexpected codes.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 15: Validate beneficiary numeric ranges and conversions</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> beneficiary_ranges <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    SAFE_CAST(AGE_AT_END_REF_YR <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> yrend_age,</span>
+<span class="code-line">    SAFE_CAST(PTD_PLAN_CVRG_MONS <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> coverage_months,</span>
+<span class="code-line">    SAFE_CAST(DUAL_ELGBL_MONS <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> eligibility_months,</span>
+<span class="code-line">    SAFE_CAST(BENE_ENROLLMT_REF_YR <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> bene_years</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_raw`</span></span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  variable,</span>
+<span class="code-line">  MIN(value) <span class="syn-keyword">AS</span> min_value,</span>
+<span class="code-line">  MAX(value) <span class="syn-keyword">AS</span> max_value,</span>
+<span class="code-line">  COUNTIF(value <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> invalid_values</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> beneficiary_ranges</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">UNPIVOT</span> <span class="syn-keyword">INCLUDE</span> <span class="syn-keyword">NULLS</span>(</span>
+<span class="code-line">  value FOR variable <span class="syn-keyword">IN</span> (</span>
+<span class="code-line">    yrend_age,</span>
+<span class="code-line">    coverage_months,</span>
+<span class="code-line">    eligibility_months,</span>
+<span class="code-line">    bene_years</span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> variable;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All four fields converted successfully. Age ranges <span class="syn-keyword">from</span> <span class="syn-number">0</span> to <span class="syn-number">113</span>, Part D coverage <span class="syn-keyword">from</span> <span class="syn-number">0</span></span>
+<span class="code-line">to <span class="syn-number">12</span> months, and enrollment years <span class="syn-keyword">from</span> <span class="syn-number">2015</span> to <span class="syn-number">2025</span>. Dual eligibility months are zero</span>
+<span class="code-line"><span class="syn-keyword">for</span> every record, so no comparison by dual eligibility is supported. Preserve these</span>
+<span class="code-line">values and investigate unusual age or coverage entries before interpreting them.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 16: Create analysis-ready PDE table</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_cleaned`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  PDE_ID <span class="syn-keyword">AS</span> prescription_id,</span>
+<span class="code-line">  BENE_ID <span class="syn-keyword">AS</span> beneficiary_id,</span>
+<span class="code-line">  PROD_SRVC_ID <span class="syn-keyword">AS</span> drug_product_id,</span>
+<span class="code-line"></span>
+<span class="code-line">  SAFE.PARSE_DATE(<span class="syn-string">&#39;%d-%b-%Y&#39;</span>, SRVC_DT) <span class="syn-keyword">AS</span> service_date,</span>
+<span class="code-line">  SAFE.PARSE_DATE(<span class="syn-string">&#39;%d-%b-%Y&#39;</span>, PD_DT) <span class="syn-keyword">AS</span> payment_date,</span>
+<span class="code-line"></span>
+<span class="code-line">  SAFE_CAST(QTY_DSPNSD_NUM <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> quantity,</span>
+<span class="code-line">  SAFE_CAST(DAYS_SUPLY_NUM <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> days_supplied,</span>
+<span class="code-line">  BRND_GNRC_CD <span class="syn-keyword">AS</span> brand_generic,</span>
+<span class="code-line">  DRUG_CVRG_STUS_CD <span class="syn-keyword">AS</span> drug_coverage_status,</span>
+<span class="code-line"></span>
+<span class="code-line">  SAFE_CAST(TOT_RX_CST_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> total_cost,</span>
+<span class="code-line">  SAFE_CAST(PTNT_PAY_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> patient_payment,</span>
+<span class="code-line">  SAFE_CAST(OTHR_TROOP_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> other_troop_payment,</span>
+<span class="code-line">  SAFE_CAST(LICS_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> low_income_subsidy,</span>
+<span class="code-line">  SAFE_CAST(PLRO_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> other_payer_reduction,</span>
+<span class="code-line">  SAFE_CAST(CVRD_D_PLAN_PD_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> covered_plan_payment,</span>
+<span class="code-line">  SAFE_CAST(NCVRD_PLAN_PD_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> noncovered_plan_payment,</span>
+<span class="code-line">  SAFE_CAST(GDC_BLW_OOPT_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> gross_cost_below_threshold,</span>
+<span class="code-line">  SAFE_CAST(GDC_ABV_OOPT_AMT <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> gross_cost_above_threshold,</span>
+<span class="code-line">  SAFE_CAST(RPTD_GAP_DSCNT_NUM <span class="syn-keyword">AS</span> NUMERIC) <span class="syn-keyword">AS</span> coverage_gap_discount</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">PDE cleaned table created successfully. The query selects <span class="syn-number">19</span> relevant fields, preserves</span>
+<span class="code-line">IDs <span class="syn-keyword">as</span> strings and converts dates and numeric amounts. Additional payment components</span>
+<span class="code-line">support reconciliation. Raw data remains unchanged. Queries <span class="syn-number">18</span>–<span class="syn-number">20</span> validate counts, keys</span>
+<span class="code-line">and selected fields.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 17: Create analysis-ready beneficiary table</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  BENE_ID <span class="syn-keyword">AS</span> beneficiary_id,</span>
+<span class="code-line">  SAFE_CAST(BENE_ENROLLMT_REF_YR <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> enrollment_year,</span>
+<span class="code-line">  SAFE_CAST(AGE_AT_END_REF_YR <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> age,</span>
+<span class="code-line">  SEX_IDENT_CD <span class="syn-keyword">AS</span> sex_code,</span>
+<span class="code-line">  BENE_RACE_CD <span class="syn-keyword">AS</span> race_code,</span>
+<span class="code-line">  ENTLMT_RSN_CURR <span class="syn-keyword">AS</span> entitlement_reason,</span>
+<span class="code-line">  SAFE_CAST(PTD_PLAN_CVRG_MONS <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> coverage_months,</span>
+<span class="code-line">  SAFE_CAST(DUAL_ELGBL_MONS <span class="syn-keyword">AS</span> INT64) <span class="syn-keyword">AS</span> dual_eligibility_months</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_raw`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Beneficiary cleaned table created successfully <span class="syn-keyword">with</span> eight selected fields. Beneficiary ID</span>
+<span class="code-line">and enrollment year support the annual join. Age, coverage and eligibility months use</span>
+<span class="code-line">INT64. Original records remain available <span class="syn-keyword">in</span> the raw table. Queries <span class="syn-number">18</span>–<span class="syn-number">20</span> validate counts,</span>
+<span class="code-line">keys and selected fields.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 18: Validate cleaned record counts and unique keys</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;pde_cleaned&#39;</span> <span class="syn-keyword">AS</span> table_name,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records,</span>
+<span class="code-line">  COUNT(DISTINCT prescription_id) <span class="syn-keyword">AS</span> unique_records</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_cleaned`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">UNION</span> <span class="syn-keyword">ALL</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;beneficiary_cleaned&#39;</span> <span class="syn-keyword">AS</span> table_name,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records,</span>
+<span class="code-line">  COUNT(DISTINCT CONCAT(beneficiary_id, <span class="syn-string">&#39;|&#39;</span>, CAST(enrollment_year <span class="syn-keyword">AS</span> STRING))) <span class="syn-keyword">AS</span> unique_records</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">515</span>,<span class="syn-number">520</span> prescription IDs and all <span class="syn-number">86</span>,<span class="syn-number">917</span> beneficiary-year keys remain unique. Both row</span>
+<span class="code-line">counts match the raw tables. No record-count differences or duplicate keys were</span>
+<span class="code-line">introduced during transformation.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 19: Check missing values in cleaned PDE table</span></span>
+<span class="code-line"><span class="syn-keyword">EXECUTE</span> <span class="syn-keyword">IMMEDIATE</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> CONCAT(</span>
+<span class="code-line">    <span class="syn-string">&#39;SELECT &#39;</span>,</span>
+<span class="code-line">    STRING_AGG(</span>
+<span class="code-line">      FORMAT(</span>
+<span class="code-line">        <span class="syn-string">&quot;COUNTIF(`%s` IS NULL OR TRIM(CAST(`%s` AS STRING)) = &#39;&#39;) AS `%s`&quot;</span>,</span>
+<span class="code-line">        column_name, column_name, column_name</span>
+<span class="code-line">      ),</span>
+<span class="code-line">      <span class="syn-string">&#39;, &#39;</span> <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> ordinal_position</span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="syn-string">&#39; FROM `YOUR_PROJECT_ID.P5BCV.pde_cleaned`&#39;</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> table_name = <span class="syn-string">&#39;pde_cleaned&#39;</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">19</span> cleaned PDE fields contain zero <span class="syn-keyword">NULL</span> or blank values. No missing values were</span>
+<span class="code-line">introduced by type conversion, including the additional payment fields. No missing-value</span>
+<span class="code-line">updates are necessary.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 20: Check missing values in cleaned beneficiary table</span></span>
+<span class="code-line"><span class="syn-keyword">EXECUTE</span> <span class="syn-keyword">IMMEDIATE</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> CONCAT(</span>
+<span class="code-line">    <span class="syn-string">&#39;SELECT &#39;</span>,</span>
+<span class="code-line">    STRING_AGG(</span>
+<span class="code-line">      FORMAT(</span>
+<span class="code-line">        <span class="syn-string">&quot;COUNTIF(`%s` IS NULL OR TRIM(CAST(`%s` AS STRING)) = &#39;&#39;) AS `%s`&quot;</span>,</span>
+<span class="code-line">        column_name, column_name, column_name</span>
+<span class="code-line">      ),</span>
+<span class="code-line">      <span class="syn-string">&#39;, &#39;</span> <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> ordinal_position</span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="syn-string">&#39; FROM `YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`&#39;</span></span>
+<span class="code-line">  )</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.INFORMATION_SCHEMA.COLUMNS`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> table_name = <span class="syn-string">&#39;beneficiary_cleaned&#39;</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All eight cleaned beneficiary fields contain zero <span class="syn-keyword">NULL</span> or blank values. No missing-value</span>
+<span class="code-line">updates are necessary.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 21: Validate prescription-to-beneficiary join</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> joined_records <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    p.prescription_id,</span>
+<span class="code-line">    b.beneficiary_id <span class="syn-keyword">AS</span> matched_beneficiary</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_cleaned`</span> <span class="syn-keyword">AS</span> p</span>
+<span class="code-line">  <span class="syn-keyword">LEFT</span> <span class="syn-keyword">JOIN</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`</span> <span class="syn-keyword">AS</span> b</span>
+<span class="code-line">    <span class="syn-keyword">ON</span> p.beneficiary_id = b.beneficiary_id</span>
+<span class="code-line">    <span class="syn-keyword">AND</span> EXTRACT(YEAR <span class="syn-keyword">FROM</span> p.service_date) = b.enrollment_year</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records,</span>
+<span class="code-line">  COUNT(DISTINCT prescription_id) <span class="syn-keyword">AS</span> unique_prescriptions,</span>
+<span class="code-line">  COUNTIF(matched_beneficiary <span class="syn-keyword">IS</span> <span class="syn-keyword">NOT</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> matched_records,</span>
+<span class="code-line">  COUNTIF(matched_beneficiary <span class="syn-keyword">IS</span> <span class="syn-keyword">NULL</span>) <span class="syn-keyword">AS</span> unmatched_records</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> joined_records;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All prescriptions matched a beneficiary-year record. The join preserved every</span>
+<span class="code-line">prescription without duplicates or unmatched records. Matching by ID and year prevents</span>
+<span class="code-line">incorrect cross-year matches.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 22: Create the joined pharmacy analysis table</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  p.*,</span>
+<span class="code-line">  b.enrollment_year,</span>
+<span class="code-line">  b.age,</span>
+<span class="code-line">  b.sex_code,</span>
+<span class="code-line">  b.race_code,</span>
+<span class="code-line">  b.entitlement_reason,</span>
+<span class="code-line">  b.coverage_months,</span>
+<span class="code-line">  b.dual_eligibility_months</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_cleaned`</span> <span class="syn-keyword">AS</span> p</span>
+<span class="code-line"><span class="syn-keyword">LEFT</span> <span class="syn-keyword">JOIN</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`</span> <span class="syn-keyword">AS</span> b</span>
+<span class="code-line">  <span class="syn-keyword">ON</span> p.beneficiary_id = b.beneficiary_id</span>
+<span class="code-line">  <span class="syn-keyword">AND</span> EXTRACT(YEAR <span class="syn-keyword">FROM</span> p.service_date) = b.enrollment_year;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Created the analysis table using the validated beneficiary-year join. Preserved all</span>
+<span class="code-line">prescription fields and added relevant beneficiary characteristics. Raw and cleaned</span>
+<span class="code-line">tables remain unchanged.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 23: Reconcile raw, cleaned and joined prescription totals</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;Raw&#39;</span> <span class="syn-keyword">AS</span> table_name,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_records,</span>
+<span class="code-line">  COUNT(DISTINCT PDE_ID) <span class="syn-keyword">AS</span> unique_prescriptions,</span>
+<span class="code-line">  SUM(CAST(TOT_RX_CST_AMT <span class="syn-keyword">AS</span> NUMERIC)) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(CAST(PTNT_PAY_AMT <span class="syn-keyword">AS</span> NUMERIC)) <span class="syn-keyword">AS</span> patient_spending</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_raw`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">UNION</span> <span class="syn-keyword">ALL</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;Cleaned&#39;</span>,</span>
+<span class="code-line">  COUNT(*),</span>
+<span class="code-line">  COUNT(DISTINCT prescription_id),</span>
+<span class="code-line">  SUM(total_cost),</span>
+<span class="code-line">  SUM(patient_payment)</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pde_cleaned`</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">UNION</span> <span class="syn-keyword">ALL</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  <span class="syn-string">&#39;Joined&#39;</span>,</span>
+<span class="code-line">  COUNT(*),</span>
+<span class="code-line">  COUNT(DISTINCT prescription_id),</span>
+<span class="code-line">  SUM(total_cost),</span>
+<span class="code-line">  SUM(patient_payment)</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Prescription counts, total spending and patient payments match across all three tables.</span>
+<span class="code-line">Cleaning and joining preserved these source metrics without discrepancies.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 24: Annual pharmacy utilization and spending trends</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> annual_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">annual_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    enrollment_year,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">    COUNT(DISTINCT beneficiary_id) <span class="syn-keyword">AS</span> unique_bene,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">    ROUND(AVG(total_cost), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_cost_per_prescription,</span>
+<span class="code-line">    ROUND(AVG(days_supplied), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_days_supplied</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> annual_data</span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">annual_comparison <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    LAG(total_spending) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> annual_summary</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(</span>
+<span class="code-line">      total_spending - previous_year_spending,</span>
+<span class="code-line">      previous_year_spending</span>
+<span class="code-line">    ) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> yoy_spending_growth</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> annual_comparison</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Three chained CTEs filter full calendar years, calculate annual metrics and retrieve</span>
+<span class="code-line">previous-year spending. Spending and prescription volume increased each year while</span>
+<span class="code-line">average cost per prescription remained relatively stable. The first year has no</span>
+<span class="code-line">comparison value.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 25: Compare brand and generic prescription utilization and costs</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> drug_type_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">drug_type_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    brand_generic,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">    COUNT(DISTINCT beneficiary_id) <span class="syn-keyword">AS</span> unique_bene,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">    ROUND(AVG(total_cost), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_cost_per_prescription,</span>
+<span class="code-line">    ROUND(AVG(patient_payment), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_patient_payment</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> drug_type_data</span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> brand_generic</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">drug_type_comparison <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    SUM(total_spending) <span class="syn-keyword">OVER</span> () <span class="syn-keyword">AS</span> combined_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> drug_type_summary</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(total_spending,combined_spending) * <span class="syn-number">100</span>, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> spending_percentage</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> drug_type_comparison</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> total_spending <span class="syn-keyword">DESC</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Brand and generic prescriptions have nearly equal volume, spending and average cost. SUM</span>
+<span class="code-line"><span class="syn-keyword">OVER</span> calculates the combined spending denominator without removing category rows.</span>
+<span class="code-line">Prescription counts, gross spending and patient payments reconcile <span class="syn-keyword">with</span> annual totals</span>
+<span class="code-line"><span class="syn-keyword">from</span> Query <span class="syn-number">24</span>. Beneficiary counts overlap across categories and must not be added.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 26: Rank drug products and calculate cumulative spending</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> drug_product_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">drug_product_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    drug_product_id,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">    COUNT(DISTINCT beneficiary_id) <span class="syn-keyword">AS</span> unique_bene,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">    ROUND(AVG(total_cost), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_cost_per_prescription,</span>
+<span class="code-line">    ROUND(AVG(patient_payment), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_patient_payment</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> drug_product_data</span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> drug_product_id</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">drug_product_ranking <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    RANK() <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> total_spending <span class="syn-keyword">DESC</span></span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> spending_rank,</span>
+<span class="code-line"></span>
+<span class="code-line">    SUM(total_spending) <span class="syn-keyword">OVER</span> () <span class="syn-keyword">AS</span> combined_spending,</span>
+<span class="code-line"></span>
+<span class="code-line">    SUM(total_spending) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> total_spending <span class="syn-keyword">DESC</span>, drug_product_id</span>
+<span class="code-line">      <span class="syn-keyword">ROWS</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-keyword">UNBOUNDED</span> <span class="syn-keyword">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-keyword">CURRENT</span> <span class="syn-keyword">ROW</span></span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> cumulative_spending</span>
+<span class="code-line"></span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> drug_product_summary</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(total_spending, combined_spending) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> spending_percentage,</span>
+<span class="code-line"></span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(cumulative_spending, combined_spending) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> cumulative_percentage</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> drug_product_ranking</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> spending_rank, drug_product_id</span>
+<span class="code-line"><span class="syn-keyword">LIMIT</span> <span class="syn-number">20</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Ranked products by gross spending and calculated each product&#39;s share and cumulative</span>
+<span class="code-line">share. The top <span class="syn-number">20</span> account <span class="syn-keyword">for</span> <span class="syn-number">40.32</span>% of overall spending. The combined denominator</span>
+<span class="code-line">matches Query <span class="syn-number">24</span>. Product IDs are retained <span class="syn-keyword">as</span> text to preserve leading zeros.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 27a: Volume-cost decomposition (initial execution)</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> annual_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> YOUR_PROJECT_ID.P5BCV.pharmacy_analysis</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">annual_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    enrollment_year,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    AVG(total_cost) <span class="syn-keyword">AS</span> avg_cost_per_prescription</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> annual_data</span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">annual_comparison <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    LAG(total_spending) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_spending,</span>
+<span class="code-line">    LAG(total_prescriptions) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_prescriptions,</span>
+<span class="code-line">    LAG(avg_cost_per_prescription) <span class="syn-keyword">OVER</span>(</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_avg_cost,</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> annual_summary</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(</span>
+<span class="code-line">      total_spending - previous_year_spending,</span>
+<span class="code-line">      previous_year_spending</span>
+<span class="code-line">    ) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> yoy_spending_growth,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    (avg_cost_per_prescription - previous_year_avg_cost) * total_prescriptions, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> cost_effect,</span>
+<span class="code-line">  ROUND (total_spending - previous_year_spending, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> spending_change,</span>
+<span class="code-line">  ROUND(total_prescriptions - previous_year_prescriptions) * previous_year_avg_cost, <span class="syn-number">2</span> <span class="syn-keyword">AS</span> volume_effect,</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> annual_comparison</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Initial query executed but the misplaced closing parenthesis and comma created an unnamed</span>
+<span class="code-line">volume calculation and a constant <span class="syn-number">2</span> labeled volume_effect. Correct the ROUND expression</span>
+<span class="code-line">and rerun before using the decomposition <span class="syn-keyword">in</span> reporting.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 27b: Volume-cost decomposition (corrected execution)</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> annual_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> YOUR_PROJECT_ID.P5BCV.pharmacy_analysis</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">annual_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    enrollment_year,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    AVG(total_cost) <span class="syn-keyword">AS</span> avg_cost_per_prescription</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> annual_data</span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">annual_comparison <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    LAG(total_spending) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_spending,</span>
+<span class="code-line">    LAG(total_prescriptions) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_prescriptions,</span>
+<span class="code-line">    LAG(avg_cost_per_prescription) <span class="syn-keyword">OVER</span>(</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> previous_year_avg_cost,</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> annual_summary</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(</span>
+<span class="code-line">      total_spending - previous_year_spending,</span>
+<span class="code-line">      previous_year_spending</span>
+<span class="code-line">    ) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> yoy_spending_growth,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    (avg_cost_per_prescription - previous_year_avg_cost) * total_prescriptions, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> cost_effect,</span>
+<span class="code-line">  ROUND (total_spending - previous_year_spending, <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> spending_change,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    (total_prescriptions - previous_year_prescriptions) * previous_year_avg_cost, <span class="syn-number">2</span> </span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> volume_effect,</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">FROM</span> annual_comparison</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> enrollment_year;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Corrected the volume effect calculation. The volume and cost effects reconcile exactly to</span>
+<span class="code-line">the spending change <span class="syn-keyword">for</span> every comparison year. Rising prescription volume contributes</span>
+<span class="code-line">more to spending growth than changes <span class="syn-keyword">in</span> average cost per fill. The first year has no</span>
+<span class="code-line">prior-year comparison.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 28: Compare prescription utilization by age and coverage exposure</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> beneficiary_prescriptions <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    beneficiary_id,</span>
+<span class="code-line">    enrollment_year,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> beneficiary_id, enrollment_year</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">beneficiary_groups <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    b.beneficiary_id,</span>
+<span class="code-line">    b.enrollment_year,</span>
+<span class="code-line">    b.coverage_months,</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.age &lt; <span class="syn-number">65</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;Under 65&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.age &lt;= <span class="syn-number">74</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;65-74&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.age &lt;= <span class="syn-number">84</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;75-84&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">ELSE</span> <span class="syn-string">&#39;85+&#39;</span></span>
+<span class="code-line">    <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> age_group,</span>
+<span class="code-line">    COALESCE(p.total_prescriptions, <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">    COALESCE(p.total_spending, <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> total_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`</span> <span class="syn-keyword">AS</span> b</span>
+<span class="code-line">  <span class="syn-keyword">LEFT</span> <span class="syn-keyword">JOIN</span> beneficiary_prescriptions <span class="syn-keyword">AS</span> p</span>
+<span class="code-line">    <span class="syn-keyword">ON</span> b.beneficiary_id = p.beneficiary_id</span>
+<span class="code-line">    <span class="syn-keyword">AND</span> b.enrollment_year = p.enrollment_year</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> b.enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  age_group,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> beneficiary_years,</span>
+<span class="code-line">  COUNTIF(total_prescriptions &gt; <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> beneficiary_years_with_prescriptions,</span>
+<span class="code-line">  SUM(total_prescriptions) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">  SUM(total_spending) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(coverage_months) <span class="syn-keyword">AS</span> total_coverage_months,</span>
+<span class="code-line">  SUM(</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span> <span class="syn-keyword">WHEN</span> coverage_months = <span class="syn-number">0</span></span>
+<span class="code-line">      <span class="syn-keyword">THEN</span> total_prescriptions <span class="syn-keyword">ELSE</span> <span class="syn-number">0</span> <span class="syn-keyword">END</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> prescriptions_without_annual_coverage,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(</span>
+<span class="code-line">      SUM(<span class="syn-keyword">CASE</span> <span class="syn-keyword">WHEN</span> coverage_months &gt; <span class="syn-number">0</span></span>
+<span class="code-line">        <span class="syn-keyword">THEN</span> total_prescriptions <span class="syn-keyword">ELSE</span> <span class="syn-number">0</span> <span class="syn-keyword">END</span>),</span>
+<span class="code-line">      SUM(coverage_months)</span>
+<span class="code-line">    ), <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> prescriptions_per_covered_month</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> beneficiary_groups</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> age_group</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> age_group;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Aggregated prescriptions by beneficiary-year before joining to enrollment records.</span>
+<span class="code-line">Retained beneficiary-years without prescriptions and normalized utilization by recorded</span>
+<span class="code-line">coverage months. No prescriptions matched zero-coverage beneficiary-years. Prescription</span>
+<span class="code-line">counts and spending reconcile <span class="syn-keyword">with</span> Query <span class="syn-number">24</span>. Utilization per covered month increases <span class="syn-keyword">with</span></span>
+<span class="code-line">age group.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 29: Compare patient payments by age and drug type</span></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> affordability_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    brand_generic,</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> age &lt; <span class="syn-number">65</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;Under 65&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> age &lt;= <span class="syn-number">74</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;65-74&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> age &lt;= <span class="syn-number">84</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;75-84&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">ELSE</span> <span class="syn-string">&#39;85+&#39;</span></span>
+<span class="code-line">    <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> age_group,</span>
+<span class="code-line">    total_cost,</span>
+<span class="code-line">    patient_payment</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  age_group,</span>
+<span class="code-line">  brand_generic,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">  SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">  ROUND(AVG(patient_payment), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_patient_payment,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(SUM(patient_payment), SUM(total_cost)) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> patient_spending_percentage,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(COUNTIF(patient_payment = <span class="syn-number">0</span>), COUNT(*)) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> zero_payment_percentage</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> affordability_data</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> age_group, brand_generic</span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> age_group, brand_generic;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Compared average patient payment, share of gross cost and zero-payment frequency across</span>
+<span class="code-line">age and drug types. The <span class="syn-number">85</span>+ group has the highest average payment per prescription <span class="syn-keyword">for</span></span>
+<span class="code-line">both types. Prescription counts, gross spending and patient payments reconcile <span class="syn-keyword">with</span> Query</span>
+<span class="code-line"><span class="syn-number">24</span>. These metrics describe payments, not affordability or access directly.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 30: Create executive reporting table</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_overview`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> reporting_data <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">reporting_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    enrollment_year,</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> GROUPING(enrollment_year) = <span class="syn-number">1</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;Full Period&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">ELSE</span> <span class="syn-string">&#39;Annual&#39;</span></span>
+<span class="code-line">    <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> period_type,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">    COUNT(DISTINCT beneficiary_id) <span class="syn-keyword">AS</span> unique_beneficiaries,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">    ROUND(AVG(total_cost), <span class="syn-number">2</span>) <span class="syn-keyword">AS</span> avg_cost_per_prescription</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> reporting_data</span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> GROUPING SETS (</span>
+<span class="code-line">    (enrollment_year),</span>
+<span class="code-line">    ()</span>
+<span class="code-line">  )</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> reporting_summary;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Created the executive reporting table <span class="syn-keyword">for</span> complete years <span class="syn-number">2016</span>–<span class="syn-number">2022</span>. GROUPING SETS</span>
+<span class="code-line">calculates annual and full-period metrics separately, preventing double-counting of</span>
+<span class="code-line">beneficiaries across years. Query <span class="syn-number">31</span> confirms the reporting totals.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 31: Inspect executive reporting metrics</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_overview`</span></span>
+<span class="code-line"><span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> period_type, enrollment_year;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All eight reporting rows match the annual SQL results. The full period contains <span class="syn-number">466</span>,<span class="syn-number">702</span></span>
+<span class="code-line">prescriptions and <span class="syn-number">7</span>,<span class="syn-number">202</span> distinct beneficiaries. Gross spending, patient payments and</span>
+<span class="code-line">average cost per prescription reconcile <span class="syn-keyword">with</span> the previous analysis. Annual beneficiary</span>
+<span class="code-line">counts must not be added together.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 32: Create medication reporting data</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_medication`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  enrollment_year,</span>
+<span class="code-line">  drug_product_id,</span>
+<span class="code-line">  brand_generic,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">  SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">  SUM(days_supplied) <span class="syn-keyword">AS</span> total_days_supplied</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line"><span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> enrollment_year, drug_product_id, brand_generic;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Created a medication reporting table grouped by year, product ID and drug type. Additive</span>
+<span class="code-line">counts and totals support filtering and weighted averages without exposing individual</span>
+<span class="code-line">beneficiary records. Query <span class="syn-number">33</span> confirms the totals.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 33: Reconcile medication reporting totals</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  COUNT(DISTINCT drug_product_id) <span class="syn-keyword">AS</span> unique_products,</span>
+<span class="code-line">  SUM(prescription_volume) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">  SUM(total_spending) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(patient_spending) <span class="syn-keyword">AS</span> patient_spending,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(SUM(total_spending), SUM(prescription_volume)), <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> avg_cost_per_prescription</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_medication`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">The table contains <span class="syn-number">14</span>,<span class="syn-number">095</span> distinct product IDs. Prescription volume, gross spending,</span>
+<span class="code-line">patient payments and weighted average cost reconcile <span class="syn-keyword">with</span> the executive reporting table.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 34: Create beneficiary utilization reporting data</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_beneficiary`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> prescription_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    beneficiary_id,</span>
+<span class="code-line">    enrollment_year,</span>
+<span class="code-line">    COUNT(*) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">    SUM(total_cost) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    SUM(patient_payment) <span class="syn-keyword">AS</span> patient_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.pharmacy_analysis`</span></span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> beneficiary_id, enrollment_year</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">beneficiary_groups <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    b.enrollment_year,</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.age &lt; <span class="syn-number">65</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;Under 65&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.age &lt;= <span class="syn-number">74</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;65-74&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.age &lt;= <span class="syn-number">84</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;75-84&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">ELSE</span> <span class="syn-string">&#39;85+&#39;</span></span>
+<span class="code-line">    <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> age_group,</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.coverage_months = <span class="syn-number">0</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;No Coverage&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> b.coverage_months &lt; <span class="syn-number">12</span> <span class="syn-keyword">THEN</span> <span class="syn-string">&#39;Partial Year&#39;</span></span>
+<span class="code-line">      <span class="syn-keyword">ELSE</span> <span class="syn-string">&#39;Full Year&#39;</span></span>
+<span class="code-line">    <span class="syn-keyword">END</span> <span class="syn-keyword">AS</span> coverage_group,</span>
+<span class="code-line">    b.coverage_months,</span>
+<span class="code-line">    COALESCE(p.prescription_volume, <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">    COALESCE(p.total_spending, <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">    COALESCE(p.patient_spending, <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> patient_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.beneficiary_cleaned`</span> <span class="syn-keyword">AS</span> b</span>
+<span class="code-line">  <span class="syn-keyword">LEFT</span> <span class="syn-keyword">JOIN</span> prescription_summary <span class="syn-keyword">AS</span> p</span>
+<span class="code-line">    <span class="syn-keyword">ON</span> b.beneficiary_id = p.beneficiary_id</span>
+<span class="code-line">    <span class="syn-keyword">AND</span> b.enrollment_year = p.enrollment_year</span>
+<span class="code-line">  <span class="syn-keyword">WHERE</span> b.enrollment_year <span class="syn-keyword">BETWEEN</span> <span class="syn-number">2016</span> <span class="syn-keyword">AND</span> <span class="syn-number">2022</span></span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  enrollment_year,</span>
+<span class="code-line">  age_group,</span>
+<span class="code-line">  coverage_group,</span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> beneficiary_years,</span>
+<span class="code-line">  COUNTIF(prescription_volume &gt; <span class="syn-number">0</span>) <span class="syn-keyword">AS</span> beneficiary_years_with_prescriptions,</span>
+<span class="code-line">  SUM(coverage_months) <span class="syn-keyword">AS</span> total_coverage_months,</span>
+<span class="code-line">  SUM(prescription_volume) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">  SUM(total_spending) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(patient_spending) <span class="syn-keyword">AS</span> patient_spending</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> beneficiary_groups</span>
+<span class="code-line"><span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> enrollment_year, age_group, coverage_group;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Created the beneficiary reporting table at the year, age group and coverage group level.</span>
+<span class="code-line">Aggregating prescriptions before the <span class="syn-keyword">LEFT</span> <span class="syn-keyword">JOIN</span> preserves beneficiary-year denominators</span>
+<span class="code-line">and coverage months. Query <span class="syn-number">35</span> confirms the totals.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 35: Reconcile beneficiary reporting totals</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  SUM(beneficiary_years) <span class="syn-keyword">AS</span> beneficiary_years,</span>
+<span class="code-line">  SUM(beneficiary_years_with_prescriptions) <span class="syn-keyword">AS</span> beneficiary_years_with_prescriptions,</span>
+<span class="code-line">  SUM(total_coverage_months) <span class="syn-keyword">AS</span> total_coverage_months,</span>
+<span class="code-line">  SUM(prescription_volume) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">  SUM(total_spending) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  SUM(patient_spending) <span class="syn-keyword">AS</span> patient_spending</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_beneficiary`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All six totals reconcile <span class="syn-keyword">with</span> earlier SQL results. The reporting table preserves</span>
+<span class="code-line">beneficiary-year counts, annual coverage months, prescription volume and financial</span>
+<span class="code-line">totals.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 36: Create ranked medication reporting data</span></span>
+<span class="code-line"><span class="syn-keyword">CREATE</span> <span class="syn-keyword">TABLE</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_concentration`</span> <span class="syn-keyword">AS</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">WITH</span> product_summary <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span></span>
+<span class="code-line">    drug_product_id,</span>
+<span class="code-line">    SUM(prescription_volume) <span class="syn-keyword">AS</span> prescription_volume,</span>
+<span class="code-line">    SUM(total_spending) <span class="syn-keyword">AS</span> total_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_medication`</span></span>
+<span class="code-line">  <span class="syn-keyword">GROUP</span> <span class="syn-keyword">BY</span> drug_product_id</span>
+<span class="code-line">),</span>
+<span class="code-line"></span>
+<span class="code-line">product_ranking <span class="syn-keyword">AS</span> (</span>
+<span class="code-line">  <span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">    ROW_NUMBER() <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> total_spending <span class="syn-keyword">DESC</span>, drug_product_id</span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> spending_rank,</span>
+<span class="code-line">    SUM(total_spending) <span class="syn-keyword">OVER</span> () <span class="syn-keyword">AS</span> combined_spending,</span>
+<span class="code-line">    SUM(total_spending) <span class="syn-keyword">OVER</span> (</span>
+<span class="code-line">      <span class="syn-keyword">ORDER</span> <span class="syn-keyword">BY</span> total_spending <span class="syn-keyword">DESC</span>, drug_product_id</span>
+<span class="code-line">      <span class="syn-keyword">ROWS</span> <span class="syn-keyword">BETWEEN</span> <span class="syn-keyword">UNBOUNDED</span> <span class="syn-keyword">PRECEDING</span> <span class="syn-keyword">AND</span> <span class="syn-keyword">CURRENT</span> <span class="syn-keyword">ROW</span></span>
+<span class="code-line">    ) <span class="syn-keyword">AS</span> cumulative_spending</span>
+<span class="code-line">  <span class="syn-keyword">FROM</span> product_summary</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span> *,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(total_spending, combined_spending) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> spending_percentage,</span>
+<span class="code-line">  ROUND(</span>
+<span class="code-line">    SAFE_DIVIDE(cumulative_spending, combined_spending) * <span class="syn-number">100</span>, <span class="syn-number">2</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> cumulative_percentage</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> product_ranking;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">Created a fixed-period concentration table <span class="syn-keyword">with</span> one row per product. ROW_NUMBER assigns</span>
+<span class="code-line">unique ranks; running SUM calculates cumulative spending against total spending across</span>
+<span class="code-line">all products. Query <span class="syn-number">37</span> confirms the totals.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">-- Query 37: Validate spending concentration</span></span>
+<span class="code-line"><span class="syn-keyword">SELECT</span></span>
+<span class="code-line">  COUNT(*) <span class="syn-keyword">AS</span> total_products,</span>
+<span class="code-line">  COUNT(DISTINCT spending_rank) <span class="syn-keyword">AS</span> unique_ranks,</span>
+<span class="code-line">  SUM(prescription_volume) <span class="syn-keyword">AS</span> total_prescriptions,</span>
+<span class="code-line">  SUM(total_spending) <span class="syn-keyword">AS</span> total_spending,</span>
+<span class="code-line">  MAX(cumulative_percentage) <span class="syn-keyword">AS</span> final_cumulative_percentage,</span>
+<span class="code-line">  MAX(</span>
+<span class="code-line">    <span class="syn-keyword">CASE</span></span>
+<span class="code-line">      <span class="syn-keyword">WHEN</span> spending_rank = <span class="syn-number">20</span> <span class="syn-keyword">THEN</span> cumulative_percentage</span>
+<span class="code-line">    <span class="syn-keyword">END</span></span>
+<span class="code-line">  ) <span class="syn-keyword">AS</span> top_20_spending_percentage</span>
+<span class="code-line"><span class="syn-keyword">FROM</span> <span class="syn-string">`YOUR_PROJECT_ID.P5BCV.dashboard_concentration`</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Notes</span></span>
+<span class="code-line">All <span class="syn-number">14</span>,<span class="syn-number">095</span> products have unique ranks. Volume and spending reconcile <span class="syn-keyword">with</span> earlier</span>
+<span class="code-line">results. Cumulative spending reaches <span class="syn-number">100</span>%, and the top <span class="syn-number">20</span> products account <span class="syn-keyword">for</span> <span class="syn-number">40.32</span>% of</span>
+<span class="code-line">gross spending.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"> </span>
+<span class="code-line"><span class="syn-comment">/*</span></span>
+<span class="code-line"><span class="syn-comment">## Final dataset and validation</span></span>
+<span class="code-line">Final joined table: YOUR_PROJECT_ID.P5BCV.pharmacy_analysis.</span>
+<span class="code-line">All <span class="syn-number">515</span>,<span class="syn-number">520</span> prescriptions matched one beneficiary-year; gross spending</span>
+<span class="code-line">and patient payments reconcile across raw, cleaned and joined tables.</span>
+<span class="code-line">Keep beneficiary_cleaned <span class="syn-keyword">for</span> enrollment denominators. Full-year reporting</span>
+<span class="code-line">uses <span class="syn-number">2016</span>–<span class="syn-number">2022</span> and the four validated aggregate dashboard tables.</span>
+<span class="code-line"></span>
+<span class="code-line">A separate executed Python source audit found no negative monetary values,</span>
+<span class="code-line">nonpositive quantities or days supplied, or patient payments above total cost.</span>
+<span class="code-line">The tested payment components reconcile to total cost. The two gross-cost</span>
+<span class="code-line">threshold fields fail the per-event sum check on <span class="syn-number">500</span>,<span class="syn-number">205</span> records; retain</span>
+<span class="code-line">their source values and exclude them <span class="syn-keyword">from</span> threshold-based reporting.</span>
+<span class="code-line">No further SQL changes were executed. See the Python validation records.</span>
+<span class="code-line"><span class="syn-comment">*/</span></span>
+<span class="code-line"></span></code></pre></section><div class="page-actions"><a class="btn outline" href="pharmacy-utilization.html">← Project 05</a><a class="btn outline back-to-top" href="#top">↑ Back to Top</a></div></main><footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
+</div>
+</body>
+</html>
