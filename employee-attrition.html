@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261226-2">
-<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="styles.css?v=20270102-ux">
+<link rel="stylesheet" href="nav.css?v=6">
 <link rel="stylesheet" href="category.css?v=2">
-<script src="language.js?v=11" defer></script>
+<script src="language.js?v=13" defer></script>
 <script src="contact-language.js?v=11" defer></script>
-<link rel="stylesheet" href="case-study.css?v=1">
+<link rel="stylesheet" href="case-study.css?v=4">
+<script src="case-ux-language.js?v=1" defer></script>
 </head>
 <body id="top">
 <div class="page-shell">
@@ -52,12 +53,27 @@
 <section class="case-kpis" aria-label="Key dataset metrics">
 <div><strong>1,470</strong><span>Total employees</span></div><div><strong>237</strong><span>Employees left</span></div><div><strong>16.12%</strong><span>Observed attrition</span></div><div><strong>1,233</strong><span>Employees retained</span></div></section>
 <p class="case-note">Fictional dataset. Attrition is the proportion of employees marked as having left, not an annual turnover rate.</p>
+<section class="case-executive" id="summary" aria-labelledby="case-summary-heading">
+<p data-case-ux="executive" class="case-executive-label">Executive summary</p>
+<h2 data-case-ux="attritionSummary" id="case-summary-heading">Employees working overtime had 30.53% observed attrition, compared with 10.44% without overtime. Lower-income employees working overtime had 43.07% attrition.</h2>
+<div class="case-executive-grid">
+<div><h3 data-case-ux="next">Practical next step</h3><p data-case-ux="attritionNext">Review overtime allocation, compensation and early-tenure support using actual workforce data and employee feedback.</p></div>
+<div><h3 data-case-ux="limit">Important limitation</h3><p data-case-ux="attritionLimit">The fictional dataset has no defined observation period or reasons for departure. The results are not annual turnover rates or evidence of causation.</p></div>
+</div></section>
+<nav class="case-jump" aria-label="On this page" data-case-ux-aria="onPage">
+<p data-case-ux="onPage" class="case-jump-label">On this page</p>
+<ul><li><a data-case-ux="summaryNav" href="#summary">Summary</a></li><li><a data-case-ux="dashboardNav" href="#dashboard">Dashboard</a></li><li><a data-case-ux="findingsNav" href="#findings">Findings</a></li><li><a data-case-ux="methodologyNav" href="#methodology">Methodology</a></li><li><a data-case-ux="interpretationNav" href="#interpretation">Interpretation</a></li><li><a data-case-ux="recordsNav" href="#records">Data &amp; Code</a></li></ul>
+</nav>
 <section class="case-section" id="dashboard"><p class="kicker">01 · VISUALIZATION</p><h2>Interactive Tableau dashboard</h2>
 <p>Explore employee attrition patterns in the published Tableau Public dashboard.</p>
-<div class="viz-frame"><iframe src="https://public.tableau.com/views/EmployeeAttritionAnalysis_17982716802410/EmployeeAttritionAnalysis?:embed=yes&amp;:showVizHome=no&amp;:toolbar=yes" title="Employee Attrition Analysis interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe></div>
-<p class="case-note">If the dashboard does not load or you are using a small screen, open the full Tableau view.</p>
-<a class="btn outline" href="https://public.tableau.com/app/profile/alanna.thornton/viz/EmployeeAttritionAnalysis_17982716802410/EmployeeAttritionAnalysis" target="_blank" rel="noopener noreferrer">Open in Tableau Public ↗</a></section>
-<section class="case-section"><p class="kicker">02 · ANALYSIS</p><h2>Key findings</h2>
+<div class="case-dashboard-actions">
+<a class="btn primary case-full-dashboard" href="https://public.tableau.com/app/profile/alanna.thornton/viz/EmployeeAttritionAnalysis_17982716802410/EmployeeAttritionAnalysis" target="_blank" rel="noopener noreferrer" data-case-ux="fullScreen">Open full-screen dashboard ↗</a>
+<p data-case-ux="screenHelp" class="case-note">Opens the interactive dashboard in a new tab; recommended on smaller screens.</p>
+</div>
+<details class="case-embed" open><summary data-case-ux="embedToggle">Embedded dashboard preview</summary><div class="viz-frame"><iframe src="https://public.tableau.com/views/EmployeeAttritionAnalysis_17982716802410/EmployeeAttritionAnalysis?:embed=yes&amp;:showVizHome=no&amp;:toolbar=yes" title="Employee Attrition Analysis interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe></div></details>
+
+</section>
+<section class="case-section" id="findings"><p class="kicker">02 · ANALYSIS</p><h2>Key findings</h2>
 <div class="finding-grid">
 <article><strong>30.53% vs 10.44%</strong><h3>Overtime</h3><p>Employees who worked overtime had 20.09 percentage points higher observed attrition. This pattern appeared across all three departments.</p></article>
 <article><strong>43.07%</strong><h3>Income and overtime</h3><p>Lower-income employees working overtime had the highest observed attrition among the income and overtime groups (87 of 202 employees).</p></article>
@@ -65,7 +81,7 @@
 <article><strong>20.63%</strong><h3>Department</h3><p>Sales had the highest departmental attrition proportion (92 of 446), followed by Human Resources and Research &amp; Development.</p></article></div>
 <h3>Additional comparisons</h3><p>Employees in the lower-income half had 21.77% attrition compared with 10.48% in the higher-income half. Job satisfaction rating 1 had 22.84% attrition, while rating 4 had 11.33%.</p>
 </section>
-<section class="case-section"><p class="kicker">03 · METHODOLOGY</p><h2>From raw data to insight</h2>
+<section class="case-section" id="methodology"><p class="kicker">03 · METHODOLOGY</p><h2>From raw data to insight</h2>
 <ol class="case-process">
 <li><strong>Prepare</strong><p>Preserved the original IBM fictional HR dataset (1,470 rows and 35 columns), sourced from Kaggle.</p></li>
 <li><strong>Process</strong><p>Used GoogleSQL in BigQuery to validate record counts, IDs, missing values, data types, and numeric ranges; created an analysis-ready copy without changing the raw data.</p></li>
@@ -74,15 +90,16 @@
 <li><strong>Act</strong><p>Potential follow-up: investigate overtime allocation, early-tenure support, and compensation with real employee data and feedback before recommending changes.</p></li>
 </ol>
 <div class="case-tools"><h3>Tools and libraries</h3><p><strong>Google BigQuery:</strong> SQL, data cleaning, and analysis.</p><p><strong>Google Colab:</strong> Python analysis.</p><p><strong>Tableau Public:</strong> Interactive dashboard and data visualization.</p><h4>Python libraries</h4><div class="case-tags"><span>pandas</span><span>NumPy</span><span>Matplotlib (pyplot)</span><span>Seaborn</span><span>google.cloud.bigquery</span></div></div></section>
-<section class="case-section"><p class="kicker">04 · INTERPRETATION</p><h2>Research questions, conclusions and next steps</h2>
+<section class="case-section" id="interpretation"><p class="kicker">04 · INTERPRETATION</p><h2>Research questions, conclusions and next steps</h2>
 <div class="case-tools research-conclusion"><h3>Primary research question</h3><p><strong>How do employee satisfaction and workplace factors relate to employee attrition and retention, and how can HR and management use these findings to improve retention?</strong></p><p>Lower job satisfaction, overtime, lower income and early tenure were associated with higher observed attrition. The strongest combined subgroup pattern was lower-income employees working overtime. The fictional dataset supports identification of investigation priorities, not conclusions about real employee retention.</p><p><strong>Recommended next steps:</strong> HR should review actual overtime hours and workloads, compensation relative to role and market, onboarding support, and employee feedback. Use dated employment records to calculate turnover by cohort, examine exit and stay interviews, and evaluate any intervention against a baseline or comparison group before making policy changes.</p></div>
 <h3>Supporting research questions and answers</h3>
-<ol class="case-process research-answers"><li><strong>How does attrition differ across job satisfaction ratings?</strong><p>Observed attrition was 22.84% at satisfaction rating 1, 16.43% at rating 2, 16.52% at rating 3 and 11.33% at rating 4. The lowest satisfaction group had the highest attrition, although the intermediate rates were not strictly monotonic. Qualitative feedback is needed to determine why satisfaction was lower.</p></li>
-<li><strong>Is there a difference in attrition between employees who work overtime and those who do not?</strong><p>Employees who worked overtime had 30.53% observed attrition, compared with 10.44% without overtime, a difference of 20.09 percentage points. Since overtime is a binary field, its frequency, duration and reasons are unknown. Validate with timekeeping, staffing and workload data.</p></li>
-<li><strong>How does attrition differ between employees with higher and lower monthly income?</strong><p>Using the dataset median monthly income of 4,919, attrition was 21.77% in the lower-income half and 10.48% in the higher-income half. This is a dataset-relative comparison, not evidence of underpayment. Compare pay within job levels, roles and locations using current compensation records.</p></li>
-<li><strong>How do attrition rates vary across departments?</strong><p>Sales had the highest observed proportion (20.63%), followed by Human Resources (19.05%) and Research &amp; Development (13.84%). R&amp;D had the largest absolute departure count (133); HR had only 63 employees. Prioritize both rates and counts, then assess department staffing, role mix and working conditions.</p></li>
-<li><strong>How does attrition differ by length of employment?</strong><p>Observed attrition was highest in early tenure (0–1 completed years: 34.88%), declining to 15.51% for 2–5 years, 12.28% for 6–10 years and 8.13% for 11+ years. These are not annual or first-year turnover rates. Dated hire and exit records would support actual cohort retention measurements.</p></li>
-<li><strong>How do these patterns change when overtime, income, satisfaction, department and tenure are examined in combination?</strong><p>Lower-income employees working overtime had 43.07% observed attrition, versus 13.70% for lower-income employees without overtime and 7.10% for higher-income employees without overtime. Overtime was associated with higher attrition across all satisfaction ratings and departments. Early-tenure lower-income employees had 41.94% attrition versus 16.67% in the higher-income early-tenure group. These two-factor comparisons do not establish independent effects or statistical interactions; a real company should test models with role, pay grade, tenure and other confounders before selecting interventions.</p></li></ol>
+<div class="case-research-controls"><p data-case-ux="answersHelp" class="case-note">Select a research question to read the complete answer.</p><button class="btn outline case-all-answers" type="button" hidden aria-controls="supporting-answers" data-case-ux="expandAll">Expand all answers</button></div>
+<ol class="case-process research-answers" id="supporting-answers"><li><details class="research-answer"><summary><strong>How does attrition differ across job satisfaction ratings?</strong></summary><div class="research-answer-body"><p>Observed attrition was 22.84% at satisfaction rating 1, 16.43% at rating 2, 16.52% at rating 3 and 11.33% at rating 4. The lowest satisfaction group had the highest attrition, although the intermediate rates were not strictly monotonic. Qualitative feedback is needed to determine why satisfaction was lower.</p></div></details></li>
+<li><details class="research-answer"><summary><strong>Is there a difference in attrition between employees who work overtime and those who do not?</strong></summary><div class="research-answer-body"><p>Employees who worked overtime had 30.53% observed attrition, compared with 10.44% without overtime, a difference of 20.09 percentage points. Since overtime is a binary field, its frequency, duration and reasons are unknown. Validate with timekeeping, staffing and workload data.</p></div></details></li>
+<li><details class="research-answer"><summary><strong>How does attrition differ between employees with higher and lower monthly income?</strong></summary><div class="research-answer-body"><p>Using the dataset median monthly income of 4,919, attrition was 21.77% in the lower-income half and 10.48% in the higher-income half. This is a dataset-relative comparison, not evidence of underpayment. Compare pay within job levels, roles and locations using current compensation records.</p></div></details></li>
+<li><details class="research-answer"><summary><strong>How do attrition rates vary across departments?</strong></summary><div class="research-answer-body"><p>Sales had the highest observed proportion (20.63%), followed by Human Resources (19.05%) and Research &amp; Development (13.84%). R&amp;D had the largest absolute departure count (133); HR had only 63 employees. Prioritize both rates and counts, then assess department staffing, role mix and working conditions.</p></div></details></li>
+<li><details class="research-answer"><summary><strong>How does attrition differ by length of employment?</strong></summary><div class="research-answer-body"><p>Observed attrition was highest in early tenure (0–1 completed years: 34.88%), declining to 15.51% for 2–5 years, 12.28% for 6–10 years and 8.13% for 11+ years. These are not annual or first-year turnover rates. Dated hire and exit records would support actual cohort retention measurements.</p></div></details></li>
+<li><details class="research-answer"><summary><strong>How do these patterns change when overtime, income, satisfaction, department and tenure are examined in combination?</strong></summary><div class="research-answer-body"><p>Lower-income employees working overtime had 43.07% observed attrition, versus 13.70% for lower-income employees without overtime and 7.10% for higher-income employees without overtime. Overtime was associated with higher attrition across all satisfaction ratings and departments. Early-tenure lower-income employees had 41.94% attrition versus 16.67% in the higher-income early-tenure group. These two-factor comparisons do not establish independent effects or statistical interactions; a real company should test models with role, pay grade, tenure and other confounders before selecting interventions.</p></div></details></li></ol>
 <div class="case-tools research-validation"><h3>Technical validation</h3><p><strong>Can employee counts, attrition counts and key calculated rates be reconciled between the original records, cleaned BigQuery table and Python analysis?</strong></p><p>Yes. Original, cleaned BigQuery and Python records reconcile to 1,470 unique employees, 237 recorded departures (16.12%) and 1,233 retained (83.88%). No missing values, duplicate rows or inconsistent tenure were found in the tested fields.</p></div>
 <h3>Limitations and further investigation</h3>
 
