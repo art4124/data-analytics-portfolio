@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Completed healthcare analytics case study using CMS synthetic Medicare prescription and beneficiary data.">
+<title>Pharmacy Utilization &amp; Medication Cost Analytics | Alanna Thornton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261226-2">
+<link rel="stylesheet" href="nav.css?v=5">
+<link rel="stylesheet" href="category.css?v=2">
+<script src="language.js?v=9" defer></script>
+<script src="contact-language.js?v=3" defer></script>
+<link rel="stylesheet" href="case-study.css?v=3">
+</head>
+<body id="top">
+<div class="page-shell">
+<header class="site-header">
+<div class="wordmark"><strong>Alanna Thornton</strong><span>PSYCHOLOGY • BEHAVIOR • DATA ANALYSIS</span></div>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="nav-dropdown">
+<a class="active" href="projects.html">Projects</a>
+<div class="nav-dropdown-menu" aria-label="Project categories">
+<a href="projects.html?category=healthcare">Healthcare</a>
+<a href="projects.html?category=workforce">Workforce</a>
+<a href="projects.html?category=behavioral">Behavioral</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="about.html">About</a>
+<div class="nav-dropdown-menu" aria-label="About sections">
+<a href="about.html#who-i-am">Who I Am</a>
+<a href="about.html#work-experience">Work Experience</a>
+<a href="about.html#education">Education</a>
+</div>
+</div>
+<a href="index.html#skills">Skills</a>
+<a class="connect" data-contact-nav href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="category-page case-study">
+<nav class="case-breadcrumb" aria-label="Case study navigation"><a href="projects.html">Projects</a><span>/</span><a href="projects.html?category=healthcare">Healthcare</a><span>/</span><span>Project 05</span></nav>
+<section class="case-hero"><p class="kicker">PROJECT 05 · HEALTHCARE ANALYTICS</p><span class="status-badge next">Completed</span>
+<h1>Pharmacy Utilization &amp; Medication Cost Analytics</h1><p class="case-lead">Which medications and utilization patterns contribute most to prescription spending?</p>
+<p>This case study examines simulated prescription drug utilization and costs using CMS Part D event and beneficiary data. It focuses on cost management, drug spending concentration, and differences across beneficiary groups. The analysis combines BigQuery SQL, independent Python validation, and an interactive Looker Studio (Google Data Studio) dashboard.</p>
+<div class="case-links"><a class="btn primary" href="#dashboard">Explore dashboard ↓</a><a class="btn outline" href="#records">View data and code ↓</a></div></section>
+<section class="case-kpis" aria-label="Key full-period metrics"><div><strong>$82.92M</strong><span>Gross prescription spending</span></div><div><strong>466,702</strong><span>Prescription fills</span></div><div><strong>7,202</strong><span>Unique beneficiaries with prescriptions</span></div><div><strong>$177.68</strong><span>Average cost per fill</span></div></section>
+<p class="case-note">Reporting period: 2016–2022 (complete calendar years). CMS synthetic records describe a simulated population, not actual Medicare beneficiaries.</p>
+<section class="case-section" id="dashboard"><p class="kicker">01 · VISUALIZATION</p><h2>Interactive pharmacy analytics dashboard</h2><p>Explore three tabs: Executive Overview, Medication Spending &amp; Cost Drivers, and Beneficiary Utilization &amp; Patient Costs. Filter medication results by year, drug type and product identifier; compare beneficiary outcomes by year.</p>
+<div class="case-tools"><h3>Executive overview · 2016–2022</h3><p><strong>53.5% spending growth</strong> alongside <strong>54.5% prescription volume growth</strong>, while average cost per fill remained broadly stable.</p><p class="case-note">Patient spending totaled $13.85M. Aggregate results are reproduced below.</p><a class="btn primary" href="https://datastudio.google.com/reporting/4b4c1ebd-14ed-45b2-9ffd-b93e35b8ec0c/page/7sFGG" target="_blank" rel="noopener noreferrer">Open interactive dashboard ↗</a></div>
+<div class="notebook-record"><h3>Annual reporting summary</h3><div class="output-panel"><div class="record-table-scroll" tabindex="0"><table class="record-table"><thead><tr><th scope="col">Year</th><th scope="col">Prescription fills</th><th scope="col">Unique beneficiaries</th><th scope="col">Gross spending</th><th scope="col">Patient spending</th><th scope="col">Average cost / fill</th></tr></thead><tbody></tbody></table></div></div></div>
+<p class="case-note">Annual distinct beneficiary counts overlap across years and should not be summed.</p></section>
+<section class="case-section"><p class="kicker">02 · ANALYSIS</p><h2>Key findings</h2><div class="finding-grid">
+<article><strong>53.5% vs 54.5%</strong><h3>Spending and utilization</h3><p>Gross spending rose from $9.44M in 2016 to $14.48M in 2022. Prescription volume rose from 53,378 to 82,473 fills. Average cost per fill remained broadly stable.</p></article>
+<article><strong>40.32%</strong><h3>Spending concentration</h3><p>The top 20 of 14,095 distinct product IDs account for 40.32% of gross spending, identifying products for further cost review rather than confirmed savings opportunities.</p></article>
+<article><strong>$177.69 vs $177.67</strong><h3>Brand and generic</h3><p>Average costs per fill were nearly equal in this simulated dataset. Brand events totaled 234,082 and generic events totaled 232,620.</p></article>
+<article><strong>2.34 vs 0.67</strong><h3>Utilization by age</h3><p>Beneficiaries aged 85+ recorded 2.34 fills per covered month compared with 0.67 among those under 65. The analysis accounts for coverage exposure rather than simply comparing raw counts.</p></article></div>
+<h3>Additional comparisons</h3><p>Patient payment share of gross spending was 20.46% for the 85+ group and 13.14% for ages 65–74. The median prescription cost ($16.14) was much lower than the mean ($177.68), indicating a right-skewed cost distribution.</p></section>
+<section class="case-section"><p class="kicker">03 · METHODOLOGY</p><h2>From raw data to insight</h2><ol class="case-process">
+<li><strong>Prepare</strong><p>Preserved CMS synthetic Prescription Drug Event and Beneficiary Summary records and reviewed their codebooks.</p></li>
+<li><strong>Process</strong><p>Validated schemas, keys, missing values and numeric/date conversions in BigQuery. Joined prescription events to beneficiary records using beneficiary ID and enrollment year, preserving all 515,520 events.</p></li>
+<li><strong>Analyze</strong><p>Used SQL CTEs and window functions to calculate annual trends, cost and volume effects, spending concentration, coverage-adjusted utilization and patient payment measures. Reconciled financial totals and independently checked results in Python.</p></li>
+<li><strong>Share</strong><p>Created four aggregate dashboard tables and presented the findings in Google Data Studio with interactive controls, charts and detailed tables.</p></li>
+<li><strong>Act</strong><p>Prioritize further review of high-spending products and utilization patterns using validated real-world claims and contextual information before implementing cost-management changes.</p></li></ol>
+<div class="case-tools"><h3>Tools and libraries</h3><p><strong>Google BigQuery:</strong> GoogleSQL, CTEs, dynamic SQL, window functions, data validation, and transformation.</p><p><strong>Google Colab:</strong> Python analysis and reconciliation.</p><p><strong>Google Data Studio (Looker Studio):</strong> Interactive reporting and visualization.</p><h4>Python libraries</h4><div class="case-tags"><span>pandas</span><span>NumPy</span><span>Matplotlib (pyplot)</span><span>Seaborn</span><span>google.cloud.bigquery</span></div></div></section>
+<section class="case-section"><p class="kicker">04 · INTERPRETATION</p><h2>Limitations and next steps</h2><ul><li>CMS synthetic data cannot establish actual Medicare spending or clinical outcomes.</li><li>Prescription records span March 2015 to March 2023; full-year reporting is restricted to 2016–2022.</li><li>Product IDs are not mapped to validated drug names, therapeutic classes or equivalent products.</li><li>Patient payment share does not measure affordability, access, or adherence. Annual enrollment months do not establish coverage on individual service dates.</li><li>Observed patterns are descriptive and do not imply causation or clinical need.</li></ul></section>
+<section class="case-section" id="records"><p class="kicker">05 · REPRODUCIBILITY</p><h2>Data and analysis records</h2><p>Source files, the reproducible analysis workflow and aggregate reporting data. The public code copies use a placeholder for the original Google Cloud project ID.</p><div class="artifact-grid">
+<article><h3>Raw datasets</h3><p>Prescription event and beneficiary files (CMS synthetic data)</p><a href="pharmacy-data.html">View dataset records →</a><a href="https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event" target="_blank" rel="noopener noreferrer">Open official CMS data source ↗</a></article>
+<article><h3>Cleaned analysis dataset</h3><p>515,520 joined prescription events · 26 analytical fields</p><a href="pharmacy-data.html#cleaned">View dataset structure →</a><a href="case-studies/pharmacy-utilization/dashboard_overview.csv" download>Download executive aggregate CSV ↓</a></article>
+<article><h3>SQL execution log</h3><p>BigQuery queries, CTEs, transformations, and validation checks</p><a href="pharmacy-sql.html">Read SQL log →</a><a href="case-studies/pharmacy-utilization/Project_05_SQL_Execution_Log.sql" download>Download SQL ↓</a></article>
+<article><h3>Python analysis notebook</h3><p>Saved Colab code, validation output and cost distribution chart</p><a href="pharmacy-notebook.html">Read notebook →</a><a href="case-studies/pharmacy-utilization/DA_Project_5_Pharmacy_Utilization_and_Medication_Cost_Analytics.ipynb" download>Download notebook ↓</a></article>
+<article><h3>Beneficiary reporting dataset</h3><p>Year, age, and coverage-group aggregates</p><a href="case-studies/pharmacy-utilization/dashboard_beneficiary.csv" download>Download aggregate CSV ↓</a></article></div>
+<p class="case-note">Source: <a href="https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event" target="_blank" rel="noopener noreferrer">Centers for Medicare &amp; Medicaid Services (CMS), Synthetic Medicare Enrollment, Fee-for-Service Claims, and Prescription Drug Event collection</a>. Individual-level working files are retained separately; the public report uses aggregated data.</p></section>
+<div class="page-actions"><a class="btn outline" href="projects.html?category=healthcare">← Healthcare projects</a><a class="btn primary" href="contact.html">Let's Connect</a><a class="btn outline back-to-top" href="#top">↑ Back to Top</a></div></main><footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
+</div>
+</body>
+</html>
