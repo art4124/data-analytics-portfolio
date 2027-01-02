@@ -48,3 +48,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #87
 @media(min-width:901px){.cards .project-card .preview{min-height:203px}.project-card h3{min-height:2.48em}}
 @media(max-width:900px){.skills-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-card .preview{min-height:0}.project-card .metrics b{font-size:17px}}
 @media(max-width:600px){.skills-evidence-grid{grid-template-columns:1fr}.skills-evidence-card{padding:18px}.evidence-chips a{min-height:44px}.project-card .project-link{width:100%}.floating-back-to-top{right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:8px 10px}.section-title .view-all-projects{margin-top:4px}}
+
+/* Align peer card content on wider screens, without clipping localized text. */
+@media(min-width:901px){.project-card .preview-title{min-height:42px}.project-card .preview{min-height:215px}.project-card>p{min-height:4.65em}.project-card .project-takeaway{min-height:100px}}

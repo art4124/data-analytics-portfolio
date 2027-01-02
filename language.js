@@ -839,7 +839,7 @@ function injectUtilities(){
  if(document.querySelector('.floating-back-to-top'))return;
  const top=document.createElement('a');top.className='floating-back-to-top';top.href='#top';top.textContent='↑ Back to Top';top.hidden=true;document.body.appendChild(top);
  let scheduled=false;
- const update=()=>{scheduled=false;const long=document.documentElement.scrollHeight>window.innerHeight*1.45;const show=long&&window.scrollY>Math.min(600,window.innerHeight*.78);if(!show&&document.activeElement===top)return;top.hidden=!show;};
+ const update=()=>{scheduled=false;const long=document.documentElement.scrollHeight>window.innerHeight*1.45;const inline=document.querySelector('a.back-to-top:not(.floating-back-to-top)');const rect=inline?.getBoundingClientRect();const inlineVisible=rect&&rect.top>=0&&rect.bottom<=window.innerHeight;const show=long&&!inlineVisible&&window.scrollY>Math.min(600,window.innerHeight*.78);if(!show&&document.activeElement===top)return;top.hidden=!show;};
  const requestUpdate=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
  window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.addEventListener('load',requestUpdate);top.addEventListener('blur',requestUpdate);top.addEventListener('click',()=>{const destination=document.getElementById('top');if(destination){if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true});}});document.addEventListener('portfolio:language',requestUpdate);update();
 }

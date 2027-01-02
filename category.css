@@ -28,7 +28,7 @@
 
 /* Group completed studies ahead of plans and align actions within each group. */
 .project-groups .project-group[hidden]{display:none!important}
-.project-groups .project-group + .project-group{margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
+.project-groups .project-group:not([hidden]) + .project-group{margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
 .project-group-heading{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 14px}
 .project-group-heading h2{font:600 27px/1.25 'Playfair Display',serif;color:var(--deep);margin:0}
 .project-group-heading p{color:#61566a;font-size:13px;margin:0}
@@ -49,6 +49,10 @@
 .filter-status{position:static;width:auto;height:auto;padding:0;margin:0 0 18px;clip:auto;white-space:normal;overflow:visible;color:#61566a;font-size:13px}
 .project-categories .all-projects-filter{border-color:#c8b3d4}
 @media(max-width:940px){.project-groups .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.project-groups .category-grid{grid-template-columns:1fr}.project-groups .listing-takeaway{min-height:0}.project-groups .subject-card .page-actions .btn{width:100%}.project-groups .project-group + .project-group{margin-top:28px;padding-top:22px}}
+@media(max-width:650px){.project-groups .category-grid{grid-template-columns:1fr}.project-groups .listing-takeaway{min-height:0}.project-groups .subject-card .page-actions .btn{width:100%}.project-groups .project-group:not([hidden]) + .project-group{margin-top:28px;padding-top:22px}}
 
 .project-card-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.project-groups .subject-card .project-card-meta-row .project-number,.project-groups .subject-card .project-card-meta-row .status-badge{margin:0;align-self:center}
+
+.project-groups .subject-card .project-meta{align-content:start}
+.project-groups .project-meta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(min-width:941px){.project-groups .subject-card h3{min-height:2.44em}.project-groups .subject-card>p{min-height:6.6em}}
