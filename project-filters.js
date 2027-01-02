@@ -68,8 +68,16 @@ async function render(choice,{animate=true,updateUrl=true}={}){
    if(token!==revision)return;
    for(const card of incoming)settle(card);
  }
- if(status)status.textContent=selected?"Showing "+incoming.length+" "+selected+" project"+(incoming.length===1?"":"s")+".":"Showing all "+cards.length+" projects.";
+ updateStatus();
 }
+function updateStatus(){
+ if(!status)return;
+ const count=selected?cards.filter(c=>c.dataset.category===selected).length:cards.length;
+ const lang=document.documentElement.lang;
+ const category=selected?({es:{healthcare:'de salud',workforce:'de fuerza laboral',behavioral:'conductuales'},ko:{healthcare:'헬스케어',workforce:'인력',behavioral:'행동 분석'}}[lang]?.[selected]||selected):'';
+ status.textContent=lang==='es'?(selected?'Mostrando '+count+' '+(count===1?'proyecto':'proyectos')+' '+category+'.':'Mostrando los '+count+' proyectos.'):lang==='ko'?(selected?category+' 프로젝트 '+count+'개 표시 중.':'모든 프로젝트 '+count+'개 표시 중.'):(selected?'Showing '+count+' '+selected+' project'+(count===1?'':'s')+'.':'Showing all '+count+' projects.');
+}
+document.addEventListener('portfolio:language',updateStatus);
 for(const button of buttons){
  button.addEventListener("click",()=>render(selected===button.dataset.filter?null:button.dataset.filter));
 }

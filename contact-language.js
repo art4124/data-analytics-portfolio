@@ -83,7 +83,7 @@ function translateRemainingText(lang){
   if(!Object.keys(dict).length)return;
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){
     const p=node.parentElement;
-    if(!p||['SCRIPT','STYLE'].includes(p.tagName)||p.closest('.language-switcher'))return NodeFilter.FILTER_REJECT;
+    if(!p||p.closest('script,style,iframe,pre,code,#dataset-table,.language-switcher')||(/(?:-sql|-notebook)\.html$/i.test(location.pathname)&&p.closest('.case-section')))return NodeFilter.FILTER_REJECT;
     return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
   }});
   let node;

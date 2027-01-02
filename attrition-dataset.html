@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="styles.css?v=20261226-2">
 <link rel="stylesheet" href="nav.css?v=5">
 <link rel="stylesheet" href="category.css?v=2">
-<script src="language.js?v=9" defer></script>
-<script src="contact-language.js?v=3" defer></script>
+<script src="language.js?v=11" defer></script>
+<script src="contact-language.js?v=11" defer></script>
 <link rel="stylesheet" href="case-study.css?v=1">
 <style>
 .dataset-controls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:18px 0 12px}
@@ -80,7 +80,16 @@
 const url="case-studies/employee-attrition/WA_Fn-UseC_-HR-Employee-Attrition.csv";
 const search=document.getElementById("dataset-search"),size=document.getElementById("dataset-size"),clear=document.getElementById("dataset-clear");
 const table=document.getElementById("dataset-table"),thead=table.querySelector("thead"),tbody=table.querySelector("tbody"),status=document.getElementById("dataset-status"),pageLabel=document.getElementById("dataset-page"),prev=document.getElementById("dataset-prev"),next=document.getElementById("dataset-next");
-let headers=[],records=[],matches=[],page=0;
+let headers=[],records=[],matches=[],page=0,failed=false;
+const trText=key=>window.portfolioTranslate?window.portfolioTranslate(key):key;
+function drawStatus(start,end,n,pages){
+ const lang=document.documentElement.lang;
+ const num=v=>v.toLocaleString('en-US');
+ status.textContent=n?(lang==='es'?'Mostrando '+num(start+1)+'–'+num(end)+' de '+num(n)+' filas · '+headers.length+' columnas':lang==='ko'?'전체 '+num(n)+'행 중 '+num(start+1)+'–'+num(end)+'행 표시 · '+headers.length+'열':'Showing '+num(start+1)+'–'+num(end)+' of '+num(n)+' rows · '+headers.length+' columns'):trText('No matching rows.');
+ pageLabel.textContent=lang==='es'?'Página '+(page+1)+' / '+pages:lang==='ko'?(page+1)+' / '+pages+' 페이지':'Page '+(page+1)+' / '+pages;
+ const rowHeader=thead.querySelector('th');if(rowHeader)rowHeader.textContent=trText('Row');
+}
+document.addEventListener('portfolio:language',()=>{if(failed){status.textContent=trText("The dataset could not be loaded. Please use the CSV download above.");}else if(headers.length){const pageSize=Number(size.value),n=matches.length;drawStatus(page*pageSize,Math.min(n,(page+1)*pageSize),n,Math.max(1,Math.ceil(n/pageSize)));}});
 function parseCsv(text){
  text=text.replace(/^\uFEFF/,'');
  const records=[];let row=[],field="",quoted=false;
@@ -112,8 +121,7 @@ function draw(){
    fragment.appendChild(tr);
  }
  tbody.replaceChildren(fragment);
- status.textContent=n?"Showing "+(start+1).toLocaleString()+"–"+end.toLocaleString()+" of "+n.toLocaleString()+" rows · "+headers.length+" columns":"No matching rows.";
- pageLabel.textContent="Page "+(page+1)+" / "+pages;
+ drawStatus(start,end,n,pages);
  prev.disabled=page===0;next.disabled=page>=pages-1;
 }
 function filter(){
@@ -138,7 +146,7 @@ async function init(){
   prev.addEventListener("click",()=>{page--;draw();});
   next.addEventListener("click",()=>{page++;draw();});
   filter();
- }catch(error){status.textContent="The dataset could not be loaded. Please use the CSV download above.";prev.disabled=next.disabled=true;}
+ }catch(error){failed=true;status.textContent=trText("The dataset could not be loaded. Please use the CSV download above.");prev.disabled=next.disabled=true;}
 }
 init();
 })();</script><footer><span>© 2026 Alanna Thornton &nbsp; | &nbsp; Data for People</span><span>Curious minds build brighter futures.</span></footer>
