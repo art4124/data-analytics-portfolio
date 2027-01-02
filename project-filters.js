@@ -3,6 +3,8 @@
 const buttons=Array.from(document.querySelectorAll(".project-categories [data-filter]"));
 const cards=Array.from(document.querySelectorAll("#project-grid .subject-card[data-category]"));
 const status=document.getElementById("filter-status");
+const clear=document.querySelector("[data-clear-filter]");
+const groups=Array.from(document.querySelectorAll("[data-project-group]"));
 if(!buttons.length||!cards.length)return;
 const valid=new Set(buttons.map(button=>button.dataset.filter));
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,6 +33,7 @@ function cancelCurrent(){
  }
  running.clear();
 }
+function updateGroups(){for(const group of groups)group.hidden=!group.querySelector('.subject-card:not([hidden])');}
 function settle(card){
  card.style.removeProperty("opacity");
 }
@@ -50,6 +53,7 @@ async function render(choice,{animate=true,updateUrl=true}={}){
  selected=valid.has(choice)?choice:null;
  const matches=card=>selected===null||card.dataset.category===selected;
  for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.filter===selected));
+ if(clear)clear.setAttribute("aria-pressed",String(selected===null));
  if(updateUrl)writeUrl(selected);
  cancelCurrent();
  const visible=cards.filter(card=>!card.hidden);
@@ -64,10 +68,12 @@ async function render(choice,{animate=true,updateUrl=true}={}){
      if(!matches(card)){card.hidden=true;settle(card);}
      else if(card.hidden){card.style.opacity="0";card.hidden=false;}
    }
+   updateGroups();
    await Promise.all(incoming.map((card,index)=>fade(card,1,230,index*45,token)));
    if(token!==revision)return;
    for(const card of incoming)settle(card);
  }
+ updateGroups();
  updateStatus();
 }
 function updateStatus(){
@@ -78,6 +84,7 @@ function updateStatus(){
  status.textContent=lang==='es'?(selected?'Mostrando '+count+' '+(count===1?'proyecto':'proyectos')+' '+category+'.':'Mostrando los '+count+' proyectos.'):lang==='ko'?(selected?category+' 프로젝트 '+count+'개 표시 중.':'모든 프로젝트 '+count+'개 표시 중.'):(selected?'Showing '+count+' '+selected+' project'+(count===1?'':'s')+'.':'Showing all '+count+' projects.');
 }
 document.addEventListener('portfolio:language',updateStatus);
+if(clear)clear.addEventListener('click',()=>{if(selected!==null)render(null);});
 for(const button of buttons){
  button.addEventListener("click",()=>render(selected===button.dataset.filter?null:button.dataset.filter));
 }

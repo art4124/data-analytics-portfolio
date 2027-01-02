@@ -2,3 +2,14 @@
 @media(max-width:900px){
   .nav-dropdown:has(>a[href^="about.html"]) .nav-dropdown-menu{left:auto;right:0}
 }
+
+/* Larger click and touch surfaces, with visible keyboard focus. */
+.site-header nav > a:not(.connect),.site-header nav .nav-dropdown>a{display:inline-flex;align-items:center;min-height:44px;padding:8px 3px;border-bottom:2px solid transparent}
+.site-header nav > a.active,.site-header nav .nav-dropdown>a.active{border-bottom-color:#9a66b2}
+.site-header nav .connect{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.language-toggle{width:44px;height:44px;flex:0 0 44px;border-radius:6px}
+.lang-a{left:10px;top:12px}.lang-char{left:22px;top:16px}
+.nav-dropdown-menu a,.language-menu button{min-height:44px;display:flex;align-items:center;white-space:normal}
+.site-header a:focus-visible{outline:2px solid #8750a1;outline-offset:2px;border-radius:4px}
+@media(max-width:900px){.site-header nav{gap:8px 14px}.site-header nav a,.nav-dropdown>a{font-size:13px}}
+@media(max-width:560px){.site-header nav{gap:4px 10px}.site-header nav>a,.site-header nav .nav-dropdown>a{font-size:12px}.site-header{padding:15px 20px}.wordmark{margin-bottom:10px}.site-header nav .connect{padding:8px 13px}}

@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261226-2">
-<link rel="stylesheet" href="nav.css?v=5">
-<script src="language.js?v=11" defer></script>
+<link rel="stylesheet" href="styles.css?v=20270102-ux">
+<link rel="stylesheet" href="nav.css?v=6">
+<script src="language.js?v=13" defer></script>
 <script src="contact-language.js?v=11" defer></script>
-<link rel="stylesheet" href="category.css?v=5">
-<script src="project-filters.js?v=2" defer></script>
+<link rel="stylesheet" href="category.css?v=6">
+<script src="project-filters.js?v=3" defer></script>
 </head>
 <body id="top">
 <div class="page-shell">
@@ -48,18 +48,19 @@
 <p>Completed case studies and planned projects across healthcare, workforce, and behavioral analytics.</p>
 </section>
 <div class="project-categories" role="group" aria-label="Filter projects by category">
+<button type="button" class="all-projects-filter" data-clear-filter aria-pressed="true" aria-controls="project-grid">All projects</button>
 <button type="button" data-filter="healthcare" aria-pressed="false" aria-controls="project-grid">Healthcare</button>
 <button type="button" data-filter="workforce" aria-pressed="false" aria-controls="project-grid">Workforce</button>
 <button type="button" data-filter="behavioral" aria-pressed="false" aria-controls="project-grid">Behavioral</button>
 </div>
 <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<section class="category-grid" id="project-grid" aria-label="Analytics projects">
-<article class="subject-card" id="healthcare" data-category="healthcare">
+<section id="project-grid" class="project-groups" aria-label="Analytics projects">
+<section class="project-group" data-project-group="completed"><div class="project-group-heading"><h2>Completed Case Studies</h2></div><div class="category-grid"><article class="subject-card" id="healthcare" data-category="healthcare">
 <div class="project-number">PROJECT 01</div>
 <span class="status-badge next">Completed</span>
-<h2>Patient Access & Healthcare Operations</h2>
+<h3>Patient Access & Healthcare Operations</h3>
 <p>Analyzed medical appointment records to explore no-show patterns, scheduling lead time, SMS reminders, and prior attendance.</p>
-<div class="project-meta">
+<div class="project-takeaway listing-takeaway"><span>Key takeaway</span><p>Same-day bookings had 4.65% observed no-shows, compared with 33.00% when booked more than 30 days ahead.</p></div><div class="project-meta">
 <div><span>Primary question</span><strong>Which scheduling and patient characteristics are associated with missed appointments?</strong></div>
 <div><span>Dataset</span><strong><a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Medical Appointment No Shows (Kaggle)</a></strong></div>
 <div><span>Deliverable</span><strong>Interactive Tableau dashboard, SQL log, Python notebook and source data</strong></div>
@@ -70,9 +71,9 @@
 <article class="subject-card" id="workforce" data-category="workforce">
 <div class="project-number">PROJECT 02</div>
 <span class="status-badge next">Completed</span>
-<h2>Employee Attrition & Workforce Analytics</h2>
+<h3>Employee Attrition & Workforce Analytics</h3>
 <p>Analyzed fictional employee records to explore attrition by overtime, income, tenure, department, and job satisfaction.</p>
-<div class="project-meta">
+<div class="project-takeaway listing-takeaway"><span>Key takeaway</span><p>Employees working overtime had 30.53% observed attrition, compared with 10.44% without overtime (fictional data).</p></div><div class="project-meta">
 <div><span>Primary question</span><strong>Which workforce characteristics are associated with higher attrition?</strong></div>
 <div><span>Dataset</span><strong><a href="https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">IBM fictional HR analytics dataset</a></strong></div>
 <div><span>Deliverable</span><strong>Interactive Tableau dashboard, SQL log, Python notebook and source data</strong></div>
@@ -80,10 +81,18 @@
 <div class="chips"><span>Google BigQuery</span><span>SQL</span><span>Python</span><span>Google Colab</span><span>Tableau Public</span></div>
 <div class="page-actions"><a class="btn primary" href="employee-attrition.html">View project →</a></div>
 </article>
-<article class="subject-card" id="behavioral" data-category="behavioral">
+<article class="subject-card" id="pharmacy-utilization" data-category="healthcare">
+<div class="project-number">PROJECT 05</div><span class="status-badge next">Completed</span>
+<h3>Pharmacy Utilization &amp; Medication Cost Analytics</h3>
+<p>Analyzed synthetic Medicare Part D prescription utilization, medication spending, and beneficiary patterns using SQL and Python.</p>
+<div class="project-takeaway listing-takeaway"><span>Key takeaway</span><p>Gross spending rose 53.5% as prescription volume rose 54.5%; average cost per fill remained broadly stable (synthetic data).</p></div><div class="project-meta"><div><span>Primary question</span><strong>Which medications and utilization patterns account for the largest share of observed prescription spending?</strong></div>
+<div><span>Dataset</span><strong><a href="https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event" target="_blank" rel="noopener noreferrer">CMS synthetic prescription and beneficiary data</a></strong></div>
+<div><span>Deliverable</span><strong>Interactive Data Studio dashboard, SQL log, Python notebook and aggregate reporting data</strong></div></div>
+<div class="chips"><span>Google BigQuery</span><span>SQL</span><span>CTEs</span><span>Python</span><span>Google Colab</span><span>Looker Studio</span></div><div class="page-actions"><a class="btn primary" href="pharmacy-utilization.html">View project →</a></div></article></div></section>
+<section class="project-group planned-group" data-project-group="planned"><div class="project-group-heading"><h2>Planned Projects</h2><p>Upcoming studies; results will be published when completed.</p></div><div class="category-grid"><article class="subject-card" id="behavioral" data-category="behavioral">
 <div class="project-number">PROJECT 03</div>
 <span class="status-badge">Planned</span>
-<h2>Behavioral & Mental Well-Being Analysis</h2>
+<h3>Behavioral & Mental Well-Being Analysis</h3>
 <p>Use public survey data to examine relationships between behavioral, demographic, and self-reported well-being measures through a research-focused statistical analysis.</p>
 <div class="project-meta">
 <div><span>Primary question</span><strong>Which behavioral factors are associated with differences in self-reported mental well-being?</strong></div>
@@ -95,7 +104,7 @@
 <article class="subject-card" id="student-engagement" data-category="behavioral">
 <div class="project-number">PROJECT 04</div>
 <span class="status-badge">Planned</span>
-<h2>Student Engagement & Academic Outcomes</h2>
+<h3>Student Engagement & Academic Outcomes</h3>
 <p>Explore online learning activity, assessment scores, and course outcomes to identify patterns associated with student completion and withdrawal.</p>
 <div class="project-meta">
 <div><span>Primary question</span><strong>How do engagement and assessment patterns relate to course completion or withdrawal?</strong></div>
@@ -103,15 +112,7 @@
 <div><span>Deliverable</span><strong>Student engagement dashboard + written findings</strong></div>
 </div>
 <div class="chips"><span>SQL</span><span>Python</span><span>Power BI / Tableau</span></div>
-</article>
-<article class="subject-card" id="pharmacy-utilization" data-category="healthcare">
-<div class="project-number">PROJECT 05</div><span class="status-badge next">Completed</span>
-<h2>Pharmacy Utilization &amp; Medication Cost Analytics</h2>
-<p>Analyzed synthetic Medicare Part D prescription utilization, medication spending, and beneficiary patterns using SQL and Python.</p>
-<div class="project-meta"><div><span>Primary question</span><strong>Which medications and utilization patterns account for the largest share of observed prescription spending?</strong></div>
-<div><span>Dataset</span><strong><a href="https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event" target="_blank" rel="noopener noreferrer">CMS synthetic prescription and beneficiary data</a></strong></div>
-<div><span>Deliverable</span><strong>Interactive Data Studio dashboard, SQL log, Python notebook and aggregate reporting data</strong></div></div>
-<div class="chips"><span>Google BigQuery</span><span>SQL</span><span>CTEs</span><span>Python</span><span>Google Colab</span><span>Looker Studio</span></div><div class="page-actions"><a class="btn primary" href="pharmacy-utilization.html">View project →</a></div></article>
+</article></div></section>
 </section>
 <div class="page-actions"><a class="btn outline" href="index.html">← Back to Home</a><a class="btn primary" href="contact.html">Let's Connect</a><a class="btn outline back-to-top" href="#top">↑ Back to Top</a></div>
 </main>

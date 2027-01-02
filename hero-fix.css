@@ -26,3 +26,6 @@
   .hero-art { width: 100%; max-width: 480px; justify-self: center; }
   .projects.section { padding-top: 20px; }
 }
+
+.hero-copy > p.hero-role{color:#684177;font-weight:700;font-size:15px;line-height:1.45;margin:4px 0 12px;letter-spacing:.005em}
+@media(max-width:560px){.hero-copy > p.hero-role{font-size:14px}}

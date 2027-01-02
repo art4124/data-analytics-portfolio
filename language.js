@@ -403,7 +403,42 @@ const additions={
     "SQL execution log | Alanna Thornton": "Registro de ejecución SQL | Alanna Thornton",
     "Healthcare Projects | Alanna Thornton": "Proyectos de salud | Alanna Thornton",
     "Behavioral Projects | Alanna Thornton": "Proyectos conductuales | Alanna Thornton",
-    "Workforce Projects | Alanna Thornton": "Proyectos de fuerza laboral | Alanna Thornton"
+    "Workforce Projects | Alanna Thornton": "Proyectos de fuerza laboral | Alanna Thornton",
+    "Data Analyst · Healthcare & People Analytics": "Analista de datos · Salud y análisis de personas",
+    "Completed Case Studies": "Estudios de caso completados",
+    "Explore three completed projects, from the business question to documented findings.": "Explore tres proyectos completados, desde la pregunta de negocio hasta los hallazgos documentados.",
+    "View all projects →": "Ver todos los proyectos →",
+    "Key takeaway": "Hallazgo clave",
+    "Same-day bookings had 4.65% observed no-shows, compared with 33.00% when booked more than 30 days ahead.": "Las reservas del mismo día tuvieron una inasistencia observada del 4.65%, frente al 33.00% con más de 30 días de antelación.",
+    "Employees working overtime had 30.53% observed attrition, compared with 10.44% without overtime (fictional data).": "Los empleados con horas extra tuvieron una rotación observada del 30.53%, frente al 10.44% sin horas extra (datos ficticios).",
+    "Gross spending rose 53.5% as prescription volume rose 54.5%; average cost per fill remained broadly stable (synthetic data).": "El gasto bruto aumentó un 53.5% y el volumen de recetas un 54.5%; el costo medio por dispensación se mantuvo relativamente estable (datos sintéticos).",
+    "Technical Skills": "Habilidades técnicas",
+    "Query, prepare, validate and analyze data.": "Consultar, preparar, validar y analizar datos.",
+    "CTEs & window functions": "CTE y funciones de ventana",
+    "Data Validation": "Validación de datos",
+    "Database Management": "Gestión de bases de datos",
+    "Visualization & Reporting": "Visualización e informes",
+    "Communicate findings with dashboards, charts and clear reporting.": "Comunicar hallazgos mediante paneles, gráficos e informes claros.",
+    "Data Visualization": "Visualización de datos",
+    "Data Storytelling": "Narrativa con datos",
+    "Reporting": "Elaboración de informes",
+    "Professional Skills": "Habilidades profesionales",
+    "Bring human context, accuracy and collaboration to analysis.": "Aportar contexto humano, precisión y colaboración al análisis.",
+    "Data Collection": "Recopilación de datos",
+    "Data Analysis Support": "Apoyo al análisis de datos",
+    "Research": "Investigación",
+    "Survey Administration": "Administración de encuestas",
+    "Attention to Detail": "Atención al detalle",
+    "Organization": "Organización",
+    "Communication": "Comunicación",
+    "Relationship Building": "Desarrollo de relaciones",
+    "Leadership": "Liderazgo",
+    "Program Support": "Apoyo a programas",
+    "Administrative Support": "Apoyo administrativo",
+    "Linked skills open relevant project evidence.": "Las habilidades enlazadas abren evidencias de proyectos relevantes.",
+    "Upcoming studies; results will be published when completed.": "Próximos estudios; los resultados se publicarán al finalizar.",
+    "All projects": "Todos los proyectos",
+    "Skip to main content": "Ir al contenido principal"
   },
   "ko": {
     "Employee Attrition Case Study | Alanna Thornton": "직원 이직 사례 연구 | Alanna Thornton",
@@ -740,7 +775,42 @@ const additions={
     "SQL execution log | Alanna Thornton": "SQL 실행 기록 | Alanna Thornton",
     "Healthcare Projects | Alanna Thornton": "헬스케어 프로젝트 | Alanna Thornton",
     "Behavioral Projects | Alanna Thornton": "행동 분석 프로젝트 | Alanna Thornton",
-    "Workforce Projects | Alanna Thornton": "인력 분석 프로젝트 | Alanna Thornton"
+    "Workforce Projects | Alanna Thornton": "인력 분석 프로젝트 | Alanna Thornton",
+    "Data Analyst · Healthcare & People Analytics": "데이터 분석가 · 헬스케어 및 피플 애널리틱스",
+    "Completed Case Studies": "완료된 사례 연구",
+    "Explore three completed projects, from the business question to documented findings.": "비즈니스 질문부터 문서화된 결과까지 세 가지 완료 프로젝트를 살펴보세요.",
+    "View all projects →": "모든 프로젝트 보기 →",
+    "Key takeaway": "핵심 결과",
+    "Same-day bookings had 4.65% observed no-shows, compared with 33.00% when booked more than 30 days ahead.": "당일 예약의 관찰 불참률은 4.65%였으며 30일 초과 사전 예약은 33.00%였습니다.",
+    "Employees working overtime had 30.53% observed attrition, compared with 10.44% without overtime (fictional data).": "초과근무 직원의 관찰 이직률은 30.53%, 비초과근무 직원은 10.44%였습니다(가상 데이터).",
+    "Gross spending rose 53.5% as prescription volume rose 54.5%; average cost per fill remained broadly stable (synthetic data).": "총 지출은 53.5%, 처방량은 54.5% 증가했으며 건당 평균 비용은 대체로 안정적이었습니다(합성 데이터).",
+    "Technical Skills": "기술 역량",
+    "Query, prepare, validate and analyze data.": "데이터를 조회하고 준비, 검증 및 분석합니다.",
+    "CTEs & window functions": "CTE 및 윈도우 함수",
+    "Data Validation": "데이터 검증",
+    "Database Management": "데이터베이스 관리",
+    "Visualization & Reporting": "시각화 및 보고",
+    "Communicate findings with dashboards, charts and clear reporting.": "대시보드, 차트 및 명확한 보고로 결과를 전달합니다.",
+    "Data Visualization": "데이터 시각화",
+    "Data Storytelling": "데이터 스토리텔링",
+    "Reporting": "보고",
+    "Professional Skills": "전문 역량",
+    "Bring human context, accuracy and collaboration to analysis.": "분석에 인간적 맥락, 정확성 및 협업을 더합니다.",
+    "Data Collection": "데이터 수집",
+    "Data Analysis Support": "데이터 분석 지원",
+    "Research": "연구",
+    "Survey Administration": "설문 운영",
+    "Attention to Detail": "세부 사항에 대한 주의",
+    "Organization": "조직력",
+    "Communication": "커뮤니케이션",
+    "Relationship Building": "관계 구축",
+    "Leadership": "리더십",
+    "Program Support": "프로그램 지원",
+    "Administrative Support": "행정 지원",
+    "Linked skills open relevant project evidence.": "링크된 역량을 선택하면 관련 프로젝트 근거를 볼 수 있습니다.",
+    "Upcoming studies; results will be published when completed.": "예정 연구이며 완료 후 결과를 공개합니다.",
+    "All projects": "모든 프로젝트",
+    "Skip to main content": "본문으로 바로가기"
   }
 };
 const originalTitle=document.title;
@@ -758,6 +828,20 @@ const wrap=document.createElement('div');
 wrap.className='language-switcher';
 wrap.innerHTML='<button class="language-toggle" type="button" aria-label="Change language" aria-haspopup="true" aria-expanded="false"><span class="lang-glyph lang-a">A</span><span class="lang-glyph lang-char">文</span></button><div class="language-menu" role="menu"><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ko">한국어</button></div>';
 nav.insertBefore(wrap,nav.firstChild);
+}
+function injectUtilities(){
+ const main=document.querySelector('main');
+ if(main&&!document.querySelector('.skip-link')){
+  if(!main.id)main.id='main-content';
+  if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+  const skip=document.createElement('a');skip.className='skip-link';skip.href='#'+main.id;skip.textContent='Skip to main content';document.body.insertBefore(skip,document.body.firstChild);
+ }
+ if(document.querySelector('.floating-back-to-top'))return;
+ const top=document.createElement('a');top.className='floating-back-to-top';top.href='#top';top.textContent='↑ Back to Top';top.hidden=true;document.body.appendChild(top);
+ let scheduled=false;
+ const update=()=>{scheduled=false;const long=document.documentElement.scrollHeight>window.innerHeight*1.45;const show=long&&window.scrollY>Math.min(600,window.innerHeight*.78);if(!show&&document.activeElement===top)return;top.hidden=!show;};
+ const requestUpdate=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
+ window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.addEventListener('load',requestUpdate);top.addEventListener('blur',requestUpdate);top.addEventListener('click',()=>{const destination=document.getElementById('top');if(destination){if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true});}});document.addEventListener('portfolio:language',requestUpdate);update();
 }
 function collectTextNodes(){
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){const p=node.parentElement;if(!p||protectedContent(p)||p.closest('.language-switcher'))return NodeFilter.FILTER_REJECT;return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
@@ -779,7 +863,7 @@ document.querySelectorAll('.language-menu button').forEach(btn=>{btn.classList.t
 document.dispatchEvent(new CustomEvent('portfolio:language',{detail:{lang}}));
 }
 function init(){
-injectSwitcher();collectTextNodes();
+injectSwitcher();injectUtilities();collectTextNodes();
 const wrap=document.querySelector('.language-switcher');const toggle=wrap&&wrap.querySelector('.language-toggle');const menu=wrap&&wrap.querySelector('.language-menu');
 if(!wrap||!toggle||!menu)return;
 toggle.addEventListener('click',()=>{const open=wrap.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
