@@ -25,3 +25,10 @@
 .more-certificate-skills .skills-hide-label,.more-certificate-skills[open] .skills-show-label{display:none}
 .more-certificate-skills[open] .skills-hide-label{display:inline}
 .more-certificate-skills[open] .certificate-skills{margin:9px 0 0}
+
+/* Compact degree card: degree and institution to the left; graduation date to the right. */
+.who-education .education-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"degree date" "school date";align-items:center;column-gap:24px;row-gap:6px;padding:24px 26px}
+.who-education .education-card h3{grid-area:degree;margin:0;line-height:1.25}
+.who-education .education-school{grid-area:school;margin:0;font-size:12px;line-height:1.5;font-weight:600}
+.who-education .education-date{grid-area:date;align-self:center;justify-self:end;font-size:12px;font-weight:600;line-height:1.5;color:#6e5a78;white-space:nowrap}
+@media(max-width:760px){.who-education .education-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"degree" "school" "date";row-gap:6px;padding:20px}.who-education .education-date{justify-self:start;margin-top:2px;white-space:normal}}

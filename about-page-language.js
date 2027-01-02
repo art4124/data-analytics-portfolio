@@ -23,8 +23,8 @@ const content={
     ],
     "educationLabel": "EDUCATION",
     "degree": "Bachelor of Arts in Psychology",
-    "school": "University of North Carolina at Greensboro · December 2026",
-    "educationText": "Psychology gives me a foundation in human behavior and research; I pair it with practical analytics skills to examine healthcare, workforce, and behavioral questions.",
+    "school": "University of North Carolina at Greensboro",
+    "educationDate": "December 2026",
     "workLabel": "WORK EXPERIENCE",
     "workHeading": "People, systems, and data in practice.",
     "workIntro": "My experience spans behavioral health, financial services, program support, customer service, and operations—roles that strengthened my understanding of people, processes, and data.",
@@ -108,8 +108,8 @@ const content={
     ],
     "educationLabel": "EDUCACIÓN",
     "degree": "Licenciatura en Psicología",
-    "school": "Universidad de Carolina del Norte en Greensboro · diciembre de 2026",
-    "educationText": "La psicología me da una base en comportamiento humano e investigación; la combino con habilidades prácticas de análisis para examinar preguntas de salud, fuerza laboral y comportamiento.",
+    "school": "Universidad de Carolina del Norte en Greensboro",
+    "educationDate": "Diciembre de 2026",
     "workLabel": "EXPERIENCIA LABORAL",
     "workHeading": "Personas, sistemas y datos en la práctica.",
     "workIntro": "Mi experiencia abarca salud conductual, servicios financieros, apoyo a programas, servicio al cliente y operaciones; puestos que fortalecieron mi comprensión de las personas, los procesos y los datos.",
@@ -193,8 +193,8 @@ const content={
     ],
     "educationLabel": "학력",
     "degree": "심리학 학사",
-    "school": "노스캐롤라이나대학교 그린즈버러 · 2026년 12월 졸업",
-    "educationText": "심리학을 통해 인간 행동과 연구의 기반을 쌓고, 이를 실무 분석 역량과 결합해 헬스케어, 인력, 행동 관련 질문을 살펴봅니다.",
+    "school": "노스캐롤라이나대학교 그린즈버러",
+    "educationDate": "2026년 12월",
     "workLabel": "경력",
     "workHeading": "실무 속 사람, 시스템, 데이터.",
     "workIntro": "저의 경험은 행동 건강, 금융 서비스, 프로그램 지원, 고객 서비스, 운영을 아우르며 사람, 프로세스, 데이터에 대한 이해를 강화했습니다.",
@@ -718,7 +718,7 @@ const certNav=document.querySelector('.nav-dropdown-menu a[href="about.html#cert
 setText('.about-heading .kicker',d.whoLabel);setText('#who-heading',d.whoHeading);
 document.querySelectorAll('.who-intro-copy p').forEach((el,i)=>{if(d.intro[i])el.textContent=d.intro[i];});
 document.querySelectorAll('.focus-card').forEach((card,i)=>{if(!d.focus[i])return;const strong=card.querySelector('strong');const span=card.querySelector('span');if(strong)strong.textContent=d.focus[i][0];if(span)span.textContent=d.focus[i][1];});
-setText('#education .section-label',d.educationLabel);setText('#education-heading',d.degree);setText('#education .education-school',d.school);setText('#education .education-card p',d.educationText);
+setText('#education .section-label',d.educationLabel);setText('#education-heading',d.degree);setText('#education .education-school',d.school);setText('#education .education-date',d.educationDate);
 setText('#work-experience .section-label',d.workLabel);setText('#experience-heading',d.workHeading);setText('.more-experience summary',({en:'Additional Experience',es:'Experiencia adicional',ko:'추가 경력'})[lang]);setText('#work-experience > p:not(.section-label)',d.workIntro);
 document.querySelectorAll('.experience-card').forEach(card=>{
 const key=card.dataset.expKey;
