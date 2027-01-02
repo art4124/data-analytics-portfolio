@@ -50,3 +50,5 @@
 .project-categories .all-projects-filter{border-color:#c8b3d4}
 @media(max-width:940px){.project-groups .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.project-groups .category-grid{grid-template-columns:1fr}.project-groups .listing-takeaway{min-height:0}.project-groups .subject-card .page-actions .btn{width:100%}.project-groups .project-group + .project-group{margin-top:28px;padding-top:22px}}
+
+.project-card-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.project-groups .subject-card .project-card-meta-row .project-number,.project-groups .subject-card .project-card-meta-row .status-badge{margin:0;align-self:center}
